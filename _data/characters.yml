@@ -2889,11 +2889,6 @@ francesco_caracciolo_sic:
 
 # G
 
-giosue_carducci:
-  name: "Джозуэ Кардуччи"
-  img: "/img/port/sardegna/gios1.png"
-  class: "blob"
-
 giosue_carducci_league:
   name: "Джозуэ Кардуччи (Лига Сардинии)"
   img: "/img/port/sardegna/gios1.png"
@@ -2906,7 +2901,7 @@ giulio_cesare:
 
 giuseppe_garibaldi:
   name: "Джузеппе Гарибальди"
-  img: "/img/port/sardegna/gius1.png"
+  img: "/img/port/sardegna/gius1.webp"
   class: "blob"
 
 gorizia:
@@ -2966,11 +2961,6 @@ maestrale:
   img: "/img/port/sardegna/maes1.png"
   class: "blob"
 
-maggiore_baracca:
-  name: "Маджоре Баракка"
-  img: "/img/port/sardegna/magg1.png"
-  class: "blob"
-
 maggiore_baracca_league:
   name: "Маджоре Баракка (Лига Сардинии)"
   img: "/img/port/sardegna/magg1.png"
@@ -3016,11 +3006,6 @@ pola:
   class: "blob"
 
 # R
-
-raffaello:
-  name: "Раффаэлло"
-  img: "/img/port/sardegna/raff1.png"
-  class: "blob"
 
 raffaello_league:
   name: "Раффаэлло (Лига Сардинии)"
@@ -3880,12 +3865,12 @@ algerie_meta_rad:
 
 andrea_doria_meta:
   name: "Андреа Дориа META"
-  img: "/img/port/meta/andr1.png"
+  img: "/img/port/meta/andr1.webp"
   class: "blob"
 
 andrea_doria_meta_league:
   name: "Андреа Дориа META (Лига Сардинии)"
-  img: "/img/port/meta/andr1.png"
+  img: "/img/port/meta/andr1.webp"
   class: "blob"
 
 arizona_meta:
@@ -4010,7 +3995,7 @@ erebus_meta:
 
 essex_meta:
   name: "Эссекс МЕТА"
-  img: "/img/port/meta/esse1.png"
+  img: "/img/port/meta/esse1.webp"
   class: "blob"
 
 essex_meta_rad:
@@ -4020,7 +4005,7 @@ essex_meta_rad:
 
 essex_meta?:
   name: "Эссекс?"
-  img: "/img/port/meta/esse1.png"
+  img: "/img/port/meta/esse1.webp"
   class: "blob"
 
 fusou_meta:
@@ -4045,12 +4030,12 @@ gangut_meta_rad:
 
 giulio_cesare_meta:
   name: "Джулио Чезаре META"
-  img: "/img/port/meta/giul1.png"
+  img: "/img/port/meta/giul1.webp"
   class: "blob"
 
 giulio_cesare_meta_league:
   name: "Джулио Чезаре META (Лига Сардинии)"
-  img: "/img/port/meta/giul1.png"
+  img: "/img/port/meta/giul1.webp"
   class: "blob"
 
 gneisenau_meta:
@@ -4145,7 +4130,7 @@ junyou_meta_rad:
 
 kimberly_meta:
   name: "Кимберли МЕТА"
-  img: "/img/port/meta/kimb1.png"
+  img: "/img/port/meta/kimb1.webp"
   class: "blob"
 
 kirov_meta:
@@ -4330,12 +4315,12 @@ takao_meta_rad:
 
 trento_meta:
   name: "Тренто META"
-  img: "/img/port/meta/tren1.png"
+  img: "/img/port/meta/tren1.webp"
   class: "blob"
 
 trento_meta_???:
   name: "? ? ?"
-  img: "/img/port/meta/tren1.png"
+  img: "/img/port/meta/tren1.webp"
   class: "blob"
 
 queen_elizabeth_meta:
@@ -4355,7 +4340,7 @@ queen_elizabeth_meta???:
 
 vestal_meta:
   name: "Вестал МЕТА"
-  img: "/img/port/meta/vest1.png"
+  img: "/img/port/meta/vest1.webp"
   class: "blob"
 
 vestal_meta???:
@@ -4375,7 +4360,7 @@ u556_meta?:
 
 wichita_meta:
   name: "Уичита МЕТА"
-  img: "/img/port/meta/wich1.png"
+  img: "/img/port/meta/wich1.webp"
   class: "blob"
 
 
@@ -4842,12 +4827,12 @@ moon_luna:
   class: "blob"
 
 moon_war:
-  name: "Военный Протокол Луна"
+  name: "Боевой Протокол Луна"
   img: "/img/port/siren/moon1.png"
   class: "blob"
 
 moon_war_rad:
-  name: "📡Военный Протокол Луна"
+  name: "📡Боевой Протокол Луна"
   img: "/img/port/siren/moon1rad.png"
   class: "blob"
 
@@ -6301,4 +6286,49 @@ blucher_rad:
 chorus:
   name: "Хор"
   img: "/img/port/other/nop.webp"
+  class: "blob"
+
+bolzano_meta:
+  name: "Больцано МЕТА"
+  img: "/img/port/meta/bolz1.webp"
+  class: "blob"
+
+bartolomeo_colleoni:
+  name: "Бартоломео Коллеони"
+  img: "/img/port/sardegna/bart1.webp"
+  class: "blob"
+
+scythe:
+  name: "Боевой протокол Коса"
+  img: "/img/port/siren/scyt1.webp"
+  class: "blob"
+
+marco_polo_great:
+  name: "Великая Марко Поло"
+  img: "/img/port/sardegna/marc1.png"
+  class: "blob"
+
+raffaello:
+  name: "Раффаэлло"
+  img: "/img/port/sardegna/raff1.webp"
+  class: "blob"
+
+giosue_carducci:
+  name: "Джозуэ Кардуччи"
+  img: "/img/port/sardegna/gios1.webp"
+  class: "blob"
+
+mecharbiter:
+  name: "МЕХАрбитр Колесница VII"
+  img: "/img/port/siren/mech1.webp"
+  class: "blob"
+
+maggiore_baracca:
+  name: "Маджоре Баракка"
+  img: "/img/port/sardegna/magg1.webp"
+  class: "blob"
+
+bon_omm_richard2???:
+  name: "???"
+  img: "/img/port/meta/bonh3.png"
   class: "blob"

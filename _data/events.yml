@@ -585,6 +585,20 @@
   desc: "«Прежде чем померкнет вечерний свет, давайте отыщем под звёздами подсказки, сокрытые днём, и истину, утаённую в ночи»."
   arc: "04 Четвёртая часть"
 
+- title_ru: "Путь Избранного"
+  title_en: "Path of the Chosen"
+  slug: "path_of_the_chosen"
+  image: "/img/main/path_of_the_chosen.webp" 
+  desc: "«Я — Иерофант. Хранительница гармонии, сторонница дипломатии. О избранный, приди ко мне. Прими мои принципы и восславь моё имя»."
+  arc: "04 Четвёртая часть"
+
+- title_ru: "Рай скованного света"
+  title_en: "Paradiso of Shackled Light"
+  slug: "paradiso_of_shackled_light"
+  image: "/img/main/paradiso_of_shackled_light.webp" 
+  desc: "«Пусть мир станет оградой, а вера — замком; да будет свет Божий внутри клетки»."
+  arc: "04 Четвёртая часть"
+
 - title_ru: "Послание, пробившее Небосвод"
   title_en: "A Note Through the Firmament"
   slug: "a_note_through_the_firmament"

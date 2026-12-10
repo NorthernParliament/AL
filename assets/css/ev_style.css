@@ -1,914 +1,797 @@
-/* Подключаем современный шрифт в самом начале файла */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;1,400&display=swap');
+/* =========================================================
+   СТИЛИ СТРАНИЦ СОБЫТИЙ
+   Шрифты и светлая навигация согласованы с main.css.
+   Цвета реплик и сцен заданы отдельно от палитры интерфейса.
+   ========================================================= */
+:root {
+    color-scheme: light;
+    --font-head: 'Exo 2', 'Montserrat', sans-serif;
+    --font-body: 'Nunito', 'Montserrat', sans-serif;
 
-body {
-    /* Меняем старую Helvetica на Noto Sans */
-    font-family: 'Noto Sans', sans-serif; 
+    --text: #1e2a4a;
+    --text-soft: #4f5d80;
+    --accent: #2f6bff;
+    --accent-deep: #1f4fd1;
+    --accent-glow: #5fd0ff;
+
+    --page-bg: #eef3ff;
+    --event-header-wash: linear-gradient(180deg, rgba(239, 248, 255, 0.9), transparent);
+    --panel: rgba(253, 254, 255, 0.94);
+    --panel-strong: #fff;
+    --panel-tint: #edf4ff;
+    --panel-border: rgba(255, 255, 255, 0.95);
+    --line: rgba(47, 86, 175, 0.19);
+    --shadow-sm: 0 4px 14px rgba(40, 70, 160, 0.12);
+    --shadow-md: 0 10px 28px rgba(40, 70, 160, 0.18);
+    --shadow-up: 0 -4px 24px rgba(40, 70, 160, 0.13);
+
+    --page-width: 1280px;
+    --reading-width: 900px;
+    --gutter: clamp(12px, 2vw, 24px);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --portrait-width: 120px;
+    --dialogue-gap: 24px;
+    --dialogue-width: 952px;
+    --dialogue-padding-block: 20px;
+    --dialogue-padding-inline: 24px;
+    --name-overlap: 15px;
+    --bottom-bar-space: calc(60px + env(safe-area-inset-bottom, 0px));
+
+    --card-label: #fff;
+    --dialogue-panel: rgba(30, 43, 64, 0.91);
+    --dialogue-border: rgba(230, 239, 255, 0.2);
+    --dialogue-ink: #f7f9ff;
+    --dialogue-ink-soft: #e4eaf6;
+    --name-panel: #202a3a;
+    --portrait-panel: rgba(30, 43, 64, 0.88);
+    --portrait-shadow: 0 0 0 3px rgba(27, 39, 61, 0.24), 0 5px 16px rgba(13, 23, 40, 0.32);
+
+    --speaker-default: #00ff15;
+    --speaker-red: #fc0909;
+    --speaker-yellow: #ffdf00;
+    --speaker-gray: #666666;
+    --speaker-lightgray: #cccccc;
+    --speaker-meta: #d1a44a;
+    --speaker-white: #ffffff;
+    --speaker-purple: #cc99ff;
+    --speaker-blue: #3125dd;
+    --speaker-orange: #ff8800;
+    --speaker-sea: #34ebf8;
+
+    /* Сюжетные цвета зависят от сцены. */
+    --scene-black: #000;
+    --scene-white: #fff;
+    --scene-on-black: #f7f8ff;
+    --scene-on-white: #1e2a4a;
+    --scene-echo: rgba(55, 37, 26, 0.85);
+    --scene-echo-name: #2a1a10;
+    --scene-fog: linear-gradient(to bottom, rgba(220, 230, 240, 0.7), rgba(200, 215, 230, 0.95));
+    --scene-fog-red: linear-gradient(to bottom, rgba(30, 10, 10, 0.8), rgba(100, 0, 0, 0.95));
+    --scene-fog-red-panel: rgba(43, 15, 20, 0.91);
+    --scene-glow: 0 0 38px rgba(255, 255, 255, 0.86);
+    --choice-blue: #0066ff;
+    --choice-red: #ff0044;
+    --choice-yellow: #ffcc00;
+    --choice-sea: #00e5ff;
+    --choice-green: #00ff44;
+    --choice-purple: #b300ff;
 }
-
-/* 1. Главный контейнер главы (бывшая таблица) */
-.mainchapter {
-    width: 1280px;
-    margin: 0 auto;
-    color: white;
-    display: flex; /* Магия Flexbox активирована */
-    flex-direction: column; /* Элементы идут сверху вниз */
-    gap: 20px; /* Отступ между репликами */
-    padding: 20px 0;
-    z-index: 1;
-}
-
-/* 2. Строка диалога (контейнер для портрета и текста) */
-.dialogue-row {
-    display: flex;
-    align-items: center; /* Раньше здесь было flex-start. Center решает обе твои задачи разом! */
-    width: 100%;
-    gap: 25px;
-}
-
-
-/* Заклинание для правой стороны: разворачиваем порядок элементов */
-.side-right {
-    flex-direction: row-reverse; 
-}
-
-
-
-
-/* 3. Портрет */
-.name-container {
-    flex-shrink: 0; /* Запрещаем портрету сжиматься */
-    width: 120px;
-    /* Переносим переменные акцентных цветов сюда */
-    --accent-color: #00ff15; 
-}
-
-.port-img {
-    width: 116px;
-    height: auto;
-    display: block;
-    border: 2px solid var(--accent-color);
-    border-radius: 8px; /* Немного больше скругления для современности */
-    box-shadow: 0 4px 8px rgba(0,0,0,0.5); /* Добавляем легкую тень */
-}
-
-/* 4. Текстовый пузырь (бывшая ячейка таблицы) */
-.words.blob {
-    position: relative;
-    /* Делаем фон пузыря темным и полупрозрачным, как в визуальных новеллах */
-    background: rgba(15, 20, 30, 0.85); 
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px; /* Закругляем пузырь */
-    padding: 20px 25px;
-    flex-grow: 1; /* Пузырь занимает всё оставшееся место */
-    max-width: 900px; /* Но не растягивается слишком сильно */
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-}
-
-/* Делаем "хвостики" пузырей, убирая скругление с нужной стороны */
-.side-left .words.blob {
-    border-top-left-radius: 0;
-}
-.side-right .words.blob {
-    border-top-right-radius: 0;
-}
-
-/* 5. Имя говорящего */
-.name-box {
-    position: absolute;
-    top: -16px; /* Выносим плашку с именем за верхнюю границу пузыря */
-    background: #1a1a1a;
-    padding: 4px 20px;
-    border-radius: 4px;
-    border: 1px solid var(--accent-color);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.8);
-    font-weight: bold;
-    font-size: 0.9em;
-    color: var(--accent-color);
-}
-
-/* Позиционируем имя слева или справа в зависимости от стороны */
-.side-left .name-box { left: 20px; }
-.side-right .name-box { right: 20px; }
-
-/* 6. Текст внутри пузыря */
-.text-content p {
-    margin: 0 0 10px 0;
-    line-height: 1.6;
-    font-size: 1.1em;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.8); /* Читаемость превыше всего */
-}
-.text-content p:last-child {
-    margin-bottom: 0;
-}
-
-/* 7. Реплики без персонажа (рассказчик) */
-.narrate-row {
-    justify-content: center; /* Сам пузырь будет стоять по центру экрана */
-}
-
-.words.narrate {
-    /* Копируем магию фона и рамок из обычного пузыря */
-    background: rgba(15, 20, 30, 0.85); 
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 20px 25px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    
-    /* Текст выравниваем по левому краю, как ты и хотел */
-    text-align: left; 
-    color: #cccccc;
-    font-style: italic;
-    
-    /* Ограничиваем ширину, чтобы читать было комфортно */
-    width: 100%;
-    max-width: 900px; 
-}
-
 
 /* =========================================
-   ГЛОБАЛЬНЫЕ НАСТРОЙКИ И ФОН
+   БАЗА И ФОН
    ========================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
+    isolation: isolate;
     margin: 0;
-    padding: 0;
-    /* Тёмный цвет по умолчанию на случай, если картинка не загрузится */
-    background-color: #0b0f19; 
-    color: #e0e0e0;
-    /* Настройки для будущего динамического фона */
+    padding-bottom: var(--bottom-bar-space);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.55;
+    background-color: var(--page-bg);
     background-attachment: fixed;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    /* Плавный переход для смены фонов через скрипт */
-    transition: background-image 0.8s ease-in-out; 
 }
 
-/* Полупрозрачная черная пелена поверх фона, чтобы текст всегда хорошо читался */
-body::before {
+body::after {
     content: "";
     position: fixed;
-    top: 0; left: 0; width: 100vw; height: 100vh;
-    background: rgba(0, 0, 0, 0.65);
+    inset: 0;
+    pointer-events: none;
     z-index: -1;
+    background: var(--fx, none) center / cover no-repeat;
+    opacity: 0;
+    transition: opacity 0.8s ease;
 }
 
-main.main {
-    width: 100%;
-    position: relative;
-    z-index: 1;
+body.has-fx::after { opacity: 1; }
+body.fx-noise { --fx: url("../../img/bg/bgshum.png"); }
+body.fx-dark  { --fx: url("../../img/bg/bgd.png"); }
+
+a { color: var(--accent-deep); }
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent-deep);
+    outline-offset: 3px;
 }
 
 /* =========================================
-   ШАПКА САЙТА (HEADER)
+   ШАПКА И БАННЕР
    ========================================= */
 .head_ev {
-    /* Вместо жесткого цвета используем градиент, растворяющийся в пустоте */
-    background: linear-gradient(to bottom, rgba(10, 15, 30, 0.95) 0%, rgba(10, 15, 30, 0.6) 70%, transparent 100%);
-    border-bottom: none; /* Убираем эту резкую синюю линию! */
-    padding: 20px 0 20px 0; /* Чуть увеличим отступ снизу для плавности перехода */
+    padding: 28px var(--gutter) 18px;
     text-align: center;
-    box-shadow: none; /* Тень здесь больше не нужна, она будет ломать градиент */
-    
-    /* Опционально: добавляем эффект матового стекла */
-    backdrop-filter: blur(4px);
+    background: var(--event-header-wash);
 }
 
 .head_ev_info {
-    max-width: 1280px;
-    margin: 0 auto;
     position: relative;
-    /* Убедимся, что контент внутри центрируется корректно */
-    display: flex; 
-    flex-direction: column;
-    align-items: center;
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    max-width: var(--page-width);
+    margin-inline: auto;
 }
 
 h1.title {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 2.4em;
-    font-weight: 500; 
-    letter-spacing: 1.5px; 
-    text-transform: uppercase; 
-    color: #ffffff;
-    
-    /* Магия защитных барьеров */
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0 200px; /* Создаем слева и справа мертвую зону в 200px */
-    line-height: 1.4; /* Если название уйдет на вторую строку, оно не слипнется */
-    
-    margin: 15px 0 25px 0;
-    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.9), 0 0 20px rgba(255, 255, 255, 0.2);
-}
-
-.title-1 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.8em;
-    font-weight: 500;
-    letter-spacing: 1.8px;
+    max-width: 100%;
+    margin: 0;
+    padding-inline: 180px;
+    color: var(--text);
+    font: 700 clamp(1.65rem, 3.6vw, 2.65rem) / 1.15 var(--font-head);
+    letter-spacing: 0.035em;
     text-transform: uppercase;
-    color: #ffffff;
-    
-    /* Магия формы: создаем стильную рамку-подложку */
-    background: rgba(10, 15, 25, 0.85); /* Темный полупрозрачный фон */
-    border: 1px solid rgba(255, 255, 255, 0.15); /* Тонкая светлая окантовка */
-    border-left: 2px solid #3a75c4; /* Синий акцент слева */
-    border-right: 2px solid #3a75c4; /* Синий акцент справа */
-    border-radius: 4px;
-    
-    /* Позиционирование строго по центру */
-    width: fit-content; /* Блок сжимается ровно по ширине текста */
-    margin: 0 auto 40px auto;
-    padding: 12px 25px;
-    
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(4px); /* Эффект матового стекла для фона под плашкой */
+    overflow-wrap: anywhere;
 }
 
-.title-1 {
+h1.title::after {
+    content: "";
+    display: block;
+    width: min(320px, 75%);
+    height: 2px;
+    margin: 14px auto 0;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent-glow), transparent);
+}
+
+.head_ev_info > img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 2px solid var(--panel-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+}
+
+/* =========================================
+   МЕНЮ СОБЫТИЯ И КАРТОЧКИ ГЛАВ
+   ========================================= */
+.event-menu,
+.nav {
+    max-width: var(--page-width);
+    padding-inline: var(--gutter);
+    margin: 24px auto 48px;
+}
+
+.event-menu {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) minmax(0, 3fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: 20px;
+}
+
+.event-menu > .nav {
+    margin: 0;
+    padding: 0;
+}
+
+.event-menu > .nav:only-child {
+    grid-column: 1 / -1;
+}
+
+.nav > a {
+    position: relative;
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--card-label);
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.nav > a:hover,
+.nav > a:focus-visible {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+}
+
+.nav > a:hover { transform: translateY(-3px); }
+
+.img-nav,
+.chapter-card__bg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Номер и название располагаются поверх полос, встроенных в изображение. */
+.chapter-card {
+    container-type: inline-size;
+}
+
+.chapter-card__num {
+    position: absolute;
+    top: 0.5%;
+    right: 2%;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.chapter-card__title {
+    position: absolute;
+    right: 7%;
+    bottom: 1%;
+    left: 7%;
+    font-size: clamp(0.78rem, 5.8cqi, 1rem);
+    font-weight: 500;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.story-brief {
+    position: sticky;
+    top: 16px;
+    padding: 16px;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+}
+
+.story-brief__title {
+    margin: 0 0 12px;
+    color: var(--text);
+    font: 700 1.12rem / 1.25 var(--font-head);
     text-align: center;
 }
 
-/* Баннер ивента в шапке */
-.head_ev_info > img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+.story-brief__frame {
+    overflow: hidden;
+    background: var(--panel-tint);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
 }
 
-/* Кнопка "На главную" */
+.story-brief__frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.story-brief__desc {
+    margin: 12px 0 0;
+    color: var(--text-soft);
+    font-size: 0.96rem;
+}
+
+.story-brief__part {
+    margin-top: 14px;
+}
+
+.story-brief__part-title {
+    color: var(--accent-deep);
+    font: 700 0.78rem / 1.35 var(--font-head);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.story-brief__part .story-brief__desc { margin-top: 4px; }
+
+.story-brief__factions {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+.story-brief__factions-label {
+    margin-bottom: 6px;
+    font: 700 1rem / 1.35 var(--font-head);
+}
+
+.story-brief__factions ul {
+    margin: 0;
+    padding-inline-start: 1.15em;
+    color: var(--text-soft);
+    font-size: 0.92rem;
+}
+
+.story-brief__factions li::marker { color: var(--accent); }
+
+/* =========================================
+   КНОПКИ И НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ
+   ========================================= */
+.buitton_back,
+.fixed-bottom-nav .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 7px 16px;
+    color: var(--accent-deep);
+    background: var(--panel-strong);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: 700 0.9rem / 1.2 var(--font-head);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.buitton_back:hover,
+.fixed-bottom-nav .nav-btn:hover {
+    background: var(--panel-tint);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-sm);
+}
+
 .buitton_back {
     position: absolute;
-    left: 0; 
-    top: 5px; 
-    
-    /* Обязательно поднимаем кнопку над всем остальным */
-    z-index: 10; 
-    
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: bold;
-    font-family: 'Montserrat', sans-serif;
-    padding: 10px 20px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 6px;
-    transition: all 0.3s ease;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    inset: 0 auto auto 0;
+    box-shadow: var(--shadow-sm);
 }
 
-.buitton_back:hover {
-    background: rgba(58, 117, 196, 0.6); /* При наведении даем красивый синий оттенок */
-    transform: translateX(-3px);
-    border-color: rgba(58, 117, 196, 1);
-}
-/* Убираем старые костыли для картинок в кнопке */
+/* В старом шаблоне кнопка содержит запасную иконку. */
 .buitton_back img.on { display: none; }
 
-.head_ev_info > img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.6); /* Делаем тень баннера глубже */
-    border: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-/* =========================================
-   НАВИГАЦИЯ (ВЫБОР ГЛАВ)
-   ========================================= */
-.nav {
-    max-width: 1280px;
-    margin: 40px auto;
-    display: grid;
-    /* Магия Grid: автоматически располагает колонки, минимум 200px шириной */
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 20px;
-    padding: 0 20px;
-}
-
-.nav a {
-    display: block;
-    border-radius: 8px;
-    overflow: hidden;
-    transition: transform 0.2s, box-shadow 0.2s;
-    border: 2px solid transparent;
-}
-
-.nav a:hover {
-    transform: translateY(-5px);
-    border-color: #3a75c4;
-    box-shadow: 0 8px 20px rgba(58, 117, 196, 0.5);
-}
-
-.img-nav {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-/* =========================================
-   ОБЩИЕ СТИЛИ ГЛАВ И ИЗОБРАЖЕНИЙ
-   ========================================= */
-.chapter {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 20px 0 60px 0;
-}
-
-/* =========================================
-   СЮЖЕТНЫЕ ИЛЛЮСТРАЦИИ (CG)
-   ========================================= */
-.pict1 {
-    width: 100%;
-    max-width: 1280px; /* Совпадает с шириной главы */
-    height: auto;
-    display: block;
-    margin: 40px auto; /* Большие отступы, чтобы дать иллюстрации "дышать" */
-    border-radius: 12px; /* Такое же скругление, как у пузырей диалогов */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); /* Глубокая тень для выделения на фоне */
-    border: 1px solid rgba(255, 255, 255, 0.15); /* Едва заметная рамка */
-    position: relative;
-    z-index: 2;
-}
-
-/* =========================================
-   ПЛАВАЮЩАЯ КНОПКА "НАВЕРХ"
-   ========================================= */
-#floating-button {
+.fixed-bottom-nav {
     position: fixed;
-    z-index: 100;
-    bottom: 30px;
-    right: 30px;
-    background-color: rgba(58, 117, 196, 0.8);
-    color: white;
-    border: 1px solid rgba(255,255,255,0.2);
-    padding: 12px 24px;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: bold;
-    border-radius: 30px; /* Круглая кнопка */
-    cursor: pointer;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(5px);
-}
-
-#floating-button:hover {
-    background-color: rgba(58, 117, 196, 1);
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-}
-
-/* =========================================
-   АКЦЕНТНЫЕ ЦВЕТА ПЕРСОНАЖЕЙ
-   ========================================= */
-
-/* Задаем зеленый цвет по умолчанию для всей строки диалога на случай, 
-   если статус в yml-файле не указан */
-.dialogue-row {
-    --accent-color: #00ff15; 
-}
-
-/* Специфичные классы, которые переопределяют цвет.
-   Как только Liquid подставит этот класс, рамка и имя изменят цвет! */
-.is-red       { --accent-color: #fc0909; }
-.is-yellow    { --accent-color: #ffdf00; }
-.is-gray      { --accent-color: #666666; }
-.is-lightgray { --accent-color: #cccccc; }
-.is-meta      { --accent-color: #d1a44a; }
-.is-white     { --accent-color: #ffffff; }
-.is-purple    { --accent-color: #cc99ff; }
-.is-blue      { --accent-color: #3125dd; }
-.is-orange    { --accent-color: #ff8800; }
-.is-sea       { --accent-color: #34ebf8; }
-
-/* =========================================
-   КНОПКИ НАВИГАЦИИ ПО ГЛАВАМ
-   ========================================= */
-.chapter-controls {
+    inset: auto 0 0;
+    z-index: 20;
     display: flex;
     justify-content: center;
-    gap: 15px;
-    margin: 30px 0;
-    padding: 20px 0;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    gap: clamp(4px, 1.2vw, 10px);
+    padding: 8px var(--gutter) calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    box-shadow: var(--shadow-up);
 }
 
-.chapter-controls button {
-    background: rgba(15, 20, 30, 0.8);
-    color: #e0e0e0;
-    border: 1px solid #3a75c4;
-    padding: 10px 20px;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: bold;
-    font-size: 14px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+/* Скрипт добавляет кнопку «Наверх» в конце панели. */
+.fixed-bottom-nav .nav-btn:last-child {
+    background: var(--panel-tint);
+    border-color: var(--accent);
 }
 
-.chapter-controls button:hover {
-    background: #3a75c4;
-    color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(58, 117, 196, 0.4);
+.fixed-bottom-nav .nav-btn:last-child:hover {
+    background: var(--panel-strong);
 }
 
-/* =========================================
-   ЧЕРНЫЕ И БЕЛЫЕ ЭКРАНЫ (Эпиграфы и вступления)
-   ========================================= */
-.screen-block {
-    width: 1280px;
-    margin: 30px auto;
-    padding: 60px 0;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-    position: relative;
-    z-index: 2; /* Чтобы блок был поверх фона страницы */
-}
-
-/* Стили для темного блока */
-.screen-block.is-black {
-    background-color: #000000;
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Стили для светлого блока */
-.screen-block.is-white {
-    background-color: #ffffff;
-    /* Используем темно-серый вместо чистого черного для приятного контраста */
-    color: #333333; 
-    border: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-/* Контейнер с текстом */
-.screen-content {
-    /* 120px (ширина портрета) + 25px (наш gap из диалогов) = 145px */
-    /* Так текст эпиграфа будет выровнен ровно по левому краю текстовых пузырей! */
-    padding-left: 145px; 
-    padding-right: 40px;
-    text-align: left;
-    font-weight: 700;
-    font-size: 1.1em;
-    line-height: 1.8;
-}
-
-/* Убираем лишние отступы у параграфов внутри */
-.screen-content p {
-    margin: 0 0 15px 0;
-}
-
-.screen-content p:last-child {
-    margin-bottom: 0;
+.fixed-bottom-nav .nav-btn:last-child::before {
+    content: "";
+    width: 0.5em;
+    height: 0.5em;
+    border-top: 2px solid currentColor;
+    border-left: 2px solid currentColor;
+    transform: translateY(0.13em) rotate(45deg);
 }
 
 /* =========================================
-   БЛОК ТЕКУЩЕЙ ЛОКАЦИИ
+   ГЛАВЫ, ДИАЛОГИ И ИМЕНА ПЕРСОНАЖЕЙ
    ========================================= */
-.location-banner {
-    max-width: 1280px; /* Выравниваем по ширине остальных элементов */
-    margin: 25px auto;
-    /* Глубокий темный фон, чуть прозрачный, чтобы фон страницы едва угадывался */
-    background-color: rgba(10, 15, 25, 0.95); 
-    color: #ffffff;
+main.main {
+    padding-inline: var(--gutter);
+}
+
+.chapter {
+    max-width: calc(var(--page-width) - 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 18px 0 44px;
+}
+
+.title-1 {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 30px;
+    padding: 12px 25px;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-bottom: 2px solid var(--accent);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    font: 700 clamp(1.25rem, 3vw, 1.8rem) / 1.25 var(--font-head);
+    letter-spacing: 0.04em;
     text-align: center;
-    padding: 12px 20px;
-    font-weight: bold;
-    font-size: 1.1em;
-    letter-spacing: 1px; /* Слегка разрядим буквы для торжественности */
-    
-    /* Добавляем тонкие рамки сверху и снизу в стиле интерфейса */
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
-    
-    position: relative;
-    z-index: 2;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
 }
 
-/* =========================================
-   СВЕТЯЩИЙСЯ РАЗДЕЛИТЕЛЬ СЦЕН
-   ========================================= */
-.scene-divider {
+.mainchapter {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    margin-inline: auto;
+    padding-block: 18px;
+}
+
+.dialogue-row {
+    --accent-color: var(--speaker-default);
     display: flex;
     align-items: center;
-    max-width: 1280px; /* Держимся в рамках общей ширины глав */
-    margin: 40px auto; /* Просторные отступы, чтобы дать сценам дышать */
     width: 100%;
+    gap: var(--dialogue-gap);
 }
 
-/* Общие свойства для обеих линий */
-.scene-divider::before,
-.scene-divider::after {
-    content: '';
-    flex-grow: 1; /* Заставляет линии занять всё доступное место */
-    height: 1px;  /* Толщина линии */
-    /* Добавляем то самое магическое свечение */
-    box-shadow: 0 0 8px rgba(255, 255, 255, 0.6); 
+.side-right { flex-direction: row-reverse; }
+.narrate-row { justify-content: center; }
+
+.name-container {
+    flex: 0 0 var(--portrait-width);
 }
 
-/* Левая линия: плавно появляется из пустоты и становится яркой к центру */
-.scene-divider::before {
-    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.8));
-}
-
-/* Правая линия: яркая в центре и плавно растворяется во тьме */
-.scene-divider::after {
-    background: linear-gradient(to left, transparent, rgba(255, 255, 255, 0.8));
-}
-
-/* Три точки по центру */
-.scene-divider .dots {
-    margin: 0 20px; /* Отступы от светящихся линий */
-    color: rgba(255, 255, 255, 0.9);
-    font-weight: bold;
-    font-size: 1.5em;
-    letter-spacing: 8px; /* Немного раздвинем точки для элегантности */
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); /* Свечение самих точек */
-    /* Убираем лишний отступ у последней точки, созданный letter-spacing */
-    padding-left: 8px; 
-}
-
-/* =========================================
-   БЛОК ВЫБОРА ВАРИАНТОВ (Заголовок)
-   ========================================= */
-.choice-container {
-    display: flex;
-    justify-content: center;
-    margin: 40px 0 20px 0;
-    position: relative;
-    z-index: 2;
-}
-
-.choice-label {
-    background: rgba(20, 25, 35, 0.9);
-    color: #e0e0e0;
-    padding: 10px 40px;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: bold;
-    font-size: 1.1em;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 30px; /* Овальная форма выглядит элегантнее */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
-}
-
-/* =========================================
-   ЦВЕТОВЫЕ ФИЛЬТРЫ ДЛЯ ВЕТОК ДИАЛОГОВ
-   ========================================= */
-/* Базовые стили для всех веток выбора */
-[class*="-choise"] {
-    position: relative;
-    /* Увеличиваем внутренние отступы, чтобы рамка не прилипала к тексту */
-    padding: 30px 40px; 
-    border-radius: 12px;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    box-sizing: border-box; /* Чтобы padding не ломал общую ширину в 1280px */
-    
-    /* Легкое внутреннее затемнение, чтобы отделить ветку от остального фона */
-    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
-}
-
-/* Добавляем цветную ауру и свечение левой границы для каждой ветки.
-   Это визуально объединит реплики одной ветки в единый блок, в самом деле. */
-.blue-choise   { background: rgba(0, 102, 255, 0.1); border-left: 4px solid rgba(0, 102, 255, 0.8); }
-.red-choise    { background: rgba(255, 0, 68, 0.1);  border-left: 4px solid rgba(255, 0, 68, 0.8); }
-.yellow-choise { background: rgba(255, 204, 0, 0.1); border-left: 4px solid rgba(255, 204, 0, 0.8); }
-.sea-choise    { background: rgba(0, 229, 255, 0.1); border-left: 4px solid rgba(0, 229, 255, 0.8); }
-.green-choise  { background: rgba(0, 255, 68, 0.1);  border-left: 4px solid rgba(0, 255, 68, 0.8); }
-.purple-choise { background: rgba(179, 0, 255, 0.1); border-left: 4px solid rgba(179, 0, 255, 0.8); }
-
-/* =========================================
-   ОСЛЕПИТЕЛЬНЫЙ СВЕТ (Белый фон сцены)
-   ========================================= */
-.mainchapter.white-full {
-    background-color: #ffffff !important;
-    background-image: none !important;
-    border-radius: 12px;
-    padding: 40px; /* Отступы, чтобы белый свет обволакивал персонажей */
-    margin-top: 30px;
-    margin-bottom: 30px;
-    /* Создаем ауру света вокруг блока */
-    box-shadow: 0 0 60px rgba(255, 255, 255, 0.9), inset 0 0 40px rgba(255, 255, 255, 1);
-    position: relative;
-    z-index: 2;
-}
-
-/* Светлые пузыри для рассказчика И обычных диалогов персонажей */
-.mainchapter.white-full .words.narrate,
-.mainchapter.white-full .words.blob {
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-}
-
-/* Темно-серый текст для читаемости и уничтожение черной тени */
-.mainchapter.white-full .words.narrate,
-.mainchapter.white-full .words.blob .text-content p {
-    color: #333333; 
-    text-shadow: none; 
-}
-
-/* Осветляем плашку с именем, чтобы она не выглядела черной дырой */
-.mainchapter.white-full .name-box {
-    background: #ffffff;
-    /* Рамка и текст сохранят акцентный цвет персонажа */
-    border: 1px solid var(--accent-color);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* =========================================
-   СЕГМЕНТЫ ВОСПОМИНАНИЙ (Сепия)
-   ========================================= */
-.mainchapter.memory-segment {
-    /* Накладываем фильтр на весь блок: сепия, чуть больше света и мягкий контраст */
-    filter: sepia(0.6) brightness(1.1) contrast(0.95);
-    position: relative;
-    z-index: 2;
-}
-
-/* Делаем фон текстовых пузырей внутри воспоминаний более теплым, 
-   убирая холодный синий оттенок стандартных блоков */
-.mainchapter.memory-segment .words.blob {
-    background: rgba(40, 25, 15, 0.85); 
-    border: 1px solid rgba(255, 200, 150, 0.2);
-}
-
-.mainchapter.memory-segment .name-box {
-    background: #2a1a10; 
-}
-
-/* То же самое для текста рассказчика */
-.mainchapter.memory-segment .words.narrate {
-    background: rgba(40, 25, 15, 0.85);
-    border: 1px solid rgba(255, 200, 150, 0.2);
-}
-
-/* =========================================
-   ТУМАН: ДИАЛОГИ (Белый и Красный)
-   ========================================= */
-.mainchapter.mist,
-.mainchapter.fog-effect,
-.mainchapter.fog-effect-red {
-    position: relative;
-    padding: 30px;
-}
-
-/* Белая пелена позади диалогов */
-.mainchapter.mist::after,
-.mainchapter.fog-effect::after {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    /* Делаем фон густым, но он будет лежать ПОД текстом */
-    background: linear-gradient(to bottom, rgba(220, 230, 240, 0.7) 0%, rgba(200, 215, 230, 0.95) 100%);
-    border-radius: 12px;
-    z-index: 5;
-    pointer-events: none;
-}
-
-/* Багровая пелена позади диалогов */
-.mainchapter.fog-effect-red::after {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(to bottom, rgba(30, 10, 10, 0.8) 0%, rgba(100, 0, 0, 0.95) 100%);
-    border-radius: 12px;
-    z-index: 5;
-    pointer-events: none;
-}
-
-/* ВЫТАСКИВАЕМ ВСЮ СТРОКУ ДИАЛОГА (Портреты + Текст) НАВЕРХ */
-.mainchapter.mist .dialogue-row,
-.mainchapter.fog-effect .dialogue-row,
-.mainchapter.fog-effect-red .dialogue-row {
-    position: relative;
-    z-index: 10; 
-}
-
-/* Легкая стилизация самих пузырей, чтобы они лучше смотрелись над туманом */
-.mainchapter.mist .words.blob,
-.mainchapter.fog-effect .words.blob,
-.mainchapter.mist .words.narrate,
-.mainchapter.fog-effect .words.narrate {
-    background: rgba(245, 248, 250, 0.9);
-    color: #1a1c20;
-    border: 1px solid rgba(0, 0, 0, 0.2);
-}
-
-.mainchapter.fog-effect-red .words.blob,
-.mainchapter.fog-effect-red .words.narrate {
-    background: rgba(25, 5, 5, 0.95);
-    color: #e0e0e0;
-    border: 1px solid rgba(255, 50, 50, 0.4);
-}
-
-/* =========================================
-   ТУМАН: СЮЖЕТНЫЕ ИЛЛЮСТРАЦИИ (Густая дымка)
-   ========================================= */
-/* Белый туман: сильное размытие, потеря контраста, выцветание */
-img.fog-effect,
-.pict1.fog-effect {
-    filter: brightness(1.6) contrast(0.3) blur(5px) grayscale(0.5);
-    opacity: 0.8;
-    transition: filter 0.3s ease;
-}
-
-/* Кровавый туман: темнота, багровый оттенок, размытие */
-img.fog-effect-red,
-.pict1.fog-effect-red {
-    filter: sepia(1) hue-rotate(-50deg) saturate(4) brightness(0.3) contrast(0.6) blur(5px);
-    opacity: 0.9;
-    transition: filter 0.3s ease;
-}
-
-/* =========================================
-   НАЛОЖЕНИЕ ИЗОБРАЖЕНИЙ (Слоистые CG)
-   ========================================= */
-.image-overlay-container {
-    position: relative;
-    width: 100%;
-    max-width: 1280px; /* Держим нашу стандартную ширину главы */
-    margin: 40px auto; /* Просторные отступы, как у обычных CG */
-    
-    /* Применяем стили красивой рамки прямо к контейнеру */
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    
-    /* Важнейшее заклинание: обрезаем всё, что вылезает за скругленные углы! */
-    overflow: hidden; 
-    line-height: 0; /* Убиваем фантомный отступ под картинками */
-    z-index: 2;
-}
-
-/* Обезвреживаем старые классы pict1 внутри контейнера, 
-   чтобы они не ломали верстку своими двойными отступами и рамками */
-.image-overlay-container .base-image,
-.image-overlay-container .overlay-layer {
+.port-img {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
-    margin: 0 !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
+    background: var(--portrait-panel);
+    background-clip: padding-box;
+    border: 2px solid var(--accent-color);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--portrait-shadow);
 }
 
-/* Настраиваем полупрозрачный слой-наложение */
-.image-overlay-container .overlay-layer {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none; /* Магия, позволяющая кликать сквозь слой, если нужно */
-    object-fit: cover; /* Гарантирует идеальное совпадение границ */
-}
-
-/* =========================================
-   СЦЕНЫ С ТЕКСТОМ НА ПОВЕРХНОСТИ (image_text.html)
-   ========================================= */
-.scene-container {
-    position: relative;
-    max-width: 1280px;
-    margin: 40px auto;
-    border-radius: 12px;
-    overflow: hidden; /* Обрезает углы картинки строго по радиусу рамки */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    line-height: 0; /* Убирает технологические зазоры под изображением */
-    z-index: 2;
-}
-
-.scene-container img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.scene-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;    /* Центрируем блок текста по вертикали */
-    justify-content: center; /* Центрируем блок текста по горизонтали */
-    background: rgba(0, 0, 0, 0.35); /* Мягкое затемнение фона под плашкой */
-}
-
-.scene-text {
-    color: #ffffff;
-    font-family: 'Montserrat', sans-serif;
+.words.blob,
+.words.narrate {
+    min-width: 0;
+    max-width: var(--reading-width);
+    padding: var(--dialogue-padding-block) var(--dialogue-padding-inline);
+    color: var(--dialogue-text, var(--dialogue-ink));
+    background: var(--dialogue-bg, var(--dialogue-panel));
+    border: 1px solid var(--dialogue-panel-border, var(--dialogue-border));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
     font-weight: 500;
-    text-align: center;
-    padding: 30px 45px;
-    max-width: 75%;
-    line-height: 1.6;
-    font-size: 1.1em;
-    
-    /* Делаем стекло гораздо прозрачнее (0.44 вместо 0.88) */
-    background: rgba(12, 17, 26, 0.44);
-    
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 8px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(6px);
+    overflow-wrap: anywhere;
 }
 
-/* Настройка отступов для параграфов внутри плашки */
+.words.blob {
+    flex: 1;
+    max-width: var(--dialogue-width);
+    margin-block-start: var(--name-overlap);
+}
+
+.side-left .words.blob { border-start-start-radius: 0; }
+.side-right .words.blob { border-start-end-radius: 0; }
+
+.words.narrate {
+    width: 100%;
+    color: var(--dialogue-text, var(--dialogue-ink-soft));
+    font-style: italic;
+}
+
+/* Имя пересекает верхний край, сохраняя место для длинного титула. */
+.name-box {
+    width: fit-content;
+    max-width: 100%;
+    margin-block: calc(0px - var(--dialogue-padding-block) - var(--name-overlap)) 7px;
+    padding: 3px 16px;
+    color: var(--accent-color);
+    background: var(--name-bg, var(--name-panel));
+    border: 1px solid var(--accent-color);
+    border-radius: 4px;
+    font: 700 0.9em / 1.35 var(--font-head);
+}
+
+.side-right .name-box { margin-inline-start: auto; }
+
+.name-box .name-title {
+    margin-inline-start: 0.6em;
+    color: var(--dialogue-ink-soft);
+    font-size: 0.86em;
+    font-weight: 500;
+}
+
+.text-content p,
+.words.narrate p,
+.screen-content p,
 .scene-text p {
-    margin: 0 0 12px 0;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    margin: 0 0 0.65em;
 }
 
+.text-content p:last-child,
+.words.narrate p:last-child,
+.screen-content p:last-child,
 .scene-text p:last-child {
     margin-bottom: 0;
 }
 
+.is-red       { --accent-color: var(--speaker-red); }
+.is-yellow    { --accent-color: var(--speaker-yellow); }
+.is-gray      { --accent-color: var(--speaker-gray); }
+.is-lightgray { --accent-color: var(--speaker-lightgray); }
+.is-meta      { --accent-color: var(--speaker-meta); }
+.is-white     { --accent-color: var(--speaker-white); }
+.is-purple    { --accent-color: var(--speaker-purple); }
+.is-blue      { --accent-color: var(--speaker-blue); }
+.is-orange    { --accent-color: var(--speaker-orange); }
+.is-sea       { --accent-color: var(--speaker-sea); }
 
 /* =========================================
-   ПЛАВАЮЩАЯ ПАНЕЛЬ НАВИГАЦИИ
+   ИЛЛЮСТРАЦИИ И ТЕКСТ НА ИЗОБРАЖЕНИЯХ
    ========================================= */
-.fixed-bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
+.pict1,
+.image-overlay-container,
+.scene-container {
+    display: block;
     width: 100%;
-    z-index: 1000; /* Панель должна быть поверх абсолютно всего тумана и картинок */
-    
-    /* Эффект темного матового стекла, чтобы не перекрывать фон наглухо */
-    background: rgba(10, 15, 25, 0.85);
-    backdrop-filter: blur(10px);
-    
-    /* Тонкая граница сверху для эстетики */
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.6);
-    
+    margin: clamp(18px, 4vw, 40px) auto;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+}
+
+.pict1 { height: auto; }
+
+.image-overlay-container,
+.scene-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.image-overlay-container .base-image,
+.image-overlay-container .overlay-layer,
+.scene-container > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.image-overlay-container .overlay-layer {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.scene-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: safe center;
+    padding: var(--gutter);
+    overflow: auto;
+}
+
+.scene-text {
+    max-width: min(100%, 760px);
+    padding: clamp(14px, 3vw, 32px);
+    color: var(--dialogue-ink);
+    background: var(--dialogue-panel);
+    border: 1px solid var(--dialogue-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+}
+
+.inline-img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 280px;
+    margin: 25px auto;
+    object-fit: contain;
+}
+
+/* =========================================
+   ЭПИГРАФЫ И ПЛАШКИ ЛОКАЦИЙ
+   ========================================= */
+.screen-block,
+.location-banner,
+.location-plate {
+    width: 100%;
+    margin: 25px auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.screen-block {
+    padding-block: clamp(24px, 5vw, 60px);
+}
+
+.screen-block.is-black {
+    color: var(--scene-on-black);
+    background: var(--scene-black);
+}
+
+.screen-block.is-white {
+    color: var(--scene-on-white);
+    background: var(--scene-white);
+}
+
+.screen-content {
+    padding-inline: clamp(16px, 11vw, 145px) clamp(16px, 4vw, 40px);
+    font-size: 1.06em;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.screen-block.is-black a { color: var(--scene-on-black); }
+
+.location-banner,
+.location-plate {
+    color: var(--text);
+    background: var(--panel);
+}
+
+.location-banner {
+    padding: 10px 16px;
+    color: var(--accent-deep);
+    font: 700 1.07rem / 1.4 var(--font-head);
+    text-align: center;
+}
+
+.location-plate {
+    max-width: 650px;
+    padding: 14px 22px;
+    border-inline-start: 3px solid var(--accent);
+}
+
+.loc-line + .loc-line { margin-top: 5px; }
+
+/* =========================================
+   ЦВЕТОВЫЕ ВЕТКИ И ЭФФЕКТЫ СЦЕН
+   ========================================= */
+.choice-container {
     display: flex;
     justify-content: center;
-    align-items: center;
-    gap: 10px; /* Расстояние между кнопками */
-    padding: 6px 0;
+    margin: 36px 0 18px;
 }
 
-/* Стили самих кнопок */
-.fixed-bottom-nav .nav-btn {
-    color: #ffffff;
-    text-decoration: none;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.7em;
-    font-weight: bold;
-    padding: 4px 13px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 3px;
-    transition: all 0.3s ease;
+.choice-label {
+    padding: 10px 26px;
+    color: var(--accent-deep);
+    background: var(--panel-strong);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    font: 700 1rem / 1.35 var(--font-head);
+    letter-spacing: 0.08em;
+    text-align: center;
     text-transform: uppercase;
-    letter-spacing: 1px;
 }
 
-.fixed-bottom-nav .nav-btn:hover {
-    background: rgba(58, 117, 196, 0.6);
-    border-color: rgba(58, 117, 196, 1);
-    transform: translateY(-2px);
+.blue-choise   { --choice-color: var(--choice-blue); }
+.red-choise    { --choice-color: var(--choice-red); }
+.yellow-choise { --choice-color: var(--choice-yellow); }
+.sea-choise    { --choice-color: var(--choice-sea); }
+.green-choise  { --choice-color: var(--choice-green); }
+.purple-choise { --choice-color: var(--choice-purple); }
+
+[class*="-choise"] {
+    margin-block: 20px;
+    padding: var(--gutter);
+    background: color-mix(in srgb, var(--choice-color, var(--accent)) 10%, transparent);
+    border-inline-start: 3px solid var(--choice-color, var(--accent));
+    border-radius: var(--radius);
+}
+
+.mainchapter.white-full,
+.mainchapter.mist,
+.mainchapter.fog-effect,
+.mainchapter.fog-effect-red {
+    padding: var(--gutter);
+    border-radius: var(--radius);
+}
+
+.mainchapter.white-full {
+    --dialogue-bg: var(--scene-white);
+    --dialogue-text: var(--scene-on-white);
+    --dialogue-panel-border: var(--line);
+    margin-block: 30px;
+    background: var(--scene-white);
+    box-shadow: var(--scene-glow);
+}
+
+.mainchapter.memory-segment {
+    --dialogue-bg: var(--scene-echo);
+    --name-bg: var(--scene-echo-name);
+}
+
+.mainchapter.mist,
+.mainchapter.fog-effect {
+    --dialogue-bg: var(--scene-white);
+    --dialogue-text: var(--scene-on-white);
+    --dialogue-panel-border: var(--line);
+    background: var(--scene-fog);
+}
+
+.mainchapter.fog-effect-red {
+    --dialogue-bg: var(--scene-fog-red-panel);
+    background: var(--scene-fog-red);
+}
+
+img.fog-effect {
+    filter: brightness(1.6) contrast(0.3) blur(5px) grayscale(0.5);
+    opacity: 0.8;
+}
+
+img.fog-effect-red {
+    filter: sepia(1) hue-rotate(-50deg) saturate(4) brightness(0.3) contrast(0.6) blur(5px);
+    opacity: 0.9;
 }
 
 /* =========================================
-   ЗАЩИТА КОНТЕНТА ОТ ПЕРЕКРЫТИЯ
+   РАЗДЕЛИТЕЛИ СЦЕН
    ========================================= */
-/* Чтобы плавающая панель не закрыла собой последние строки текста в самом низу страницы, 
-   добавляем отступ для всего тела документа */
-body {
-    padding-bottom: 70px !important; 
+.scene-divider {
+    display: flex;
+    align-items: center;
+    max-width: var(--reading-width);
+    margin: 32px auto;
 }
 
-/* =========================================
-   КИНЕМАТОГРАФИЧНЫЕ РАЗДЕЛИТЕЛИ СЦЕН
-   ========================================= */
+.scene-divider {
+    gap: 16px;
+    color: var(--accent-deep);
+}
+
+.scene-divider::before,
+.scene-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+}
+
+.scene-divider::before { background: linear-gradient(to right, transparent, var(--accent)); }
+.scene-divider::after { background: linear-gradient(to left, transparent, var(--accent)); }
+
+.scene-divider .dots {
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    padding-inline-start: 0.3em;
+}
+
 .scene-break {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    /* Растягиваем на всю ширину текстового пузыря */
-    max-width: 900px; 
-    margin: 40px auto; 
+    max-width: var(--reading-width);
+    margin: 40px auto;
     height: 24px;
     user-select: none;
     pointer-events: none;
-    gap: 12px; 
+    gap: 12px;
 }
 
 .scene-break::before {
@@ -921,40 +804,35 @@ body {
     z-index: 1;
 }
 
-/* Базовый стиль для кристаллов */
 .scene-break span {
+    box-sizing: content-box;
     position: relative;
     z-index: 2;
     display: block;
     width: 10px;
     height: 10px;
-    transform: rotate(45deg); 
-    transition: all 0.3s ease;
+    transform: rotate(45deg);
 }
 
-/* Центральный кристалл крупнее */
 .scene-break span:nth-child(2) {
     width: 14px;
     height: 14px;
 }
 
-/* --- ВАРИАНТ 1: ЗАТУХАНИЕ (Темная пауза) --- */
 .scene-break.break-dark::before {
     height: 4px;
     background: linear-gradient(90deg, transparent 0%, rgba(10, 15, 25, 0.9) 20%, rgba(0, 0, 0, 1) 50%, rgba(10, 15, 25, 0.9) 80%, transparent 100%);
-    /* drop-shadow идеально облегает полупрозрачный градиент, убирая квадратные края */
     filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.15)) drop-shadow(0 0 8px rgba(0, 0, 0, 0.9));
 }
 
 .scene-break.break-dark span {
     background: #0f141e;
-    border: 2px solid rgba(255, 255, 255, 0.4); 
+    border: 2px solid rgba(255, 255, 255, 0.4);
     box-shadow: 0 0 12px rgba(0, 0, 0, 1);
 }
 
-/* --- ВАРИАНТ 2: ВСПЫШКА (Световой переход) --- */
 .scene-break.break-light::before {
-    height: 3px; 
+    height: 3px;
     background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.7) 20%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 0.7) 80%, transparent 100%);
     filter: drop-shadow(0 0 6px rgba(139, 170, 219, 0.8)) drop-shadow(0 0 12px rgba(255, 255, 255, 1));
 }
@@ -965,9 +843,8 @@ body {
     box-shadow: 0 0 15px #ffffff, 0 0 25px rgba(139, 170, 219, 1);
 }
 
-/* --- ВАРИАНТ 3: ЗОЛОТО (Божественный / Королевский переход) --- */
 .scene-break.break-gold::before {
-    height: 3px; 
+    height: 3px;
     background: linear-gradient(90deg, transparent 0%, rgba(255, 200, 0, 0.7) 20%, rgba(255, 230, 100, 1) 50%, rgba(255, 200, 0, 0.7) 80%, transparent 100%);
     filter: drop-shadow(0 0 6px rgba(255, 150, 0, 0.8)) drop-shadow(0 0 12px rgba(255, 220, 50, 1));
 }
@@ -979,7 +856,7 @@ body {
 }
 
 .scene-break.break-blue::before {
-    height: 3px; 
+    height: 3px;
     background: linear-gradient(90deg, transparent 0%, rgba(0, 150, 255, 0.7) 20%, rgba(100, 230, 255, 1) 50%, rgba(0, 150, 255, 0.7) 80%, transparent 100%);
     filter: drop-shadow(0 0 6px rgba(0, 100, 255, 0.8)) drop-shadow(0 0 12px rgba(50, 200, 255, 1));
 }
@@ -991,7 +868,7 @@ body {
 }
 
 .scene-break.break-purple::before {
-    height: 3px; 
+    height: 3px;
     background: linear-gradient(90deg, transparent 0%, rgba(204, 0, 255, 0.7) 20%, rgba(235, 100, 255, 1) 50%, rgba(204, 0, 255, 0.7) 80%, transparent 100%);
     filter: drop-shadow(0 0 6px rgba(153, 0, 204, 0.8)) drop-shadow(0 0 12px rgba(204, 0, 255, 1));
 }
@@ -1003,375 +880,50 @@ body {
 }
 
 /* =========================================
-   ПЛАШКА ЛОКАЦИИ И ВРЕМЕНИ
+   АДАПТАЦИЯ И АНИМАЦИЯ
    ========================================= */
-
-.location-plate {
-    background: rgba(12, 17, 26, 0.65);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-left: 2px solid #3a75c4; 
-    border-radius: 4px 8px 8px 4px;
-    padding: 15px 25px; 
-    margin: 30px auto; 
-    max-width: 650px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
-    box-sizing: border-box;
-}
-
-/* Единый стиль для каждой строки массива */
-.loc-line {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 500;
-    font-size: 1em;
-    color: #ffffff;
-    line-height: 1.6;
-    letter-spacing: 0.5px;
-    margin-bottom: 6px; /* Небольшой отступ между строками */
-}
-
-/* Убираем отступ у самой последней строки, чтобы плашка была аккуратной */
-.location-plate .loc-line:last-child {
-    margin-bottom: 0;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--fx) center / cover no-repeat;
-  opacity: 0;
-  transition: opacity 0.8s ease;
-}
-
-body.has-fx::after { opacity: 1; }
-
-body.fx-noise { --fx: url("../../img/bg/bgshum.png"); }
-body.fx-dark  { --fx: url("../../img/bg/bgd.png"); }
-
-.chapter-card { position: relative; display: block; }
-.chapter-card__bg { width: 100%; height: auto; display: block; }
-
-.chapter-card__num {
-  position: absolute;
-  top: 0.5%;
-  right: 2%;
-  color: #fff;
-  font-weight: 500;
-}
-
-.chapter-card__title {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 1%;
-  text-align: center;
-  color: #fff;
-  font-weight: 500;
-  line-height: 1.15;
-}
-
-/* =========================================
-   ВСТРОЕННЫЕ ПРЕДМЕТЫ СЮЖЕТА (inline-img)
-   ========================================= */
-.inline-img {
-    display: block;
-    margin: 25px auto; /* Жестко центрируем и даем много воздуха сверху и снизу */
-    
-    /* Умное масштабирование */
-    max-width: 100%; /* Картинка никогда не разорвет пузырь на телефонах */
-    max-height: 280px; /* Ограничиваем высоту, чтобы камень не казался размером с линкор */
-    width: auto;
-    height: auto;
-    object-fit: contain; /* Защита от искажения пропорций */
-    
-    /* Магия левитации */
-    /* drop-shadow идеально облегает контур прозрачных PNG, в отличие от квадратного box-shadow */
-    filter: drop-shadow(0 15px 20px rgba(0, 0, 0, 0.6));
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.4s ease;
-}
-
-
-
-
-
-/* =========================================
-   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ (Магия трансформации)
-   ========================================= */
-@media (max-width: 768px) {
-    /* 1. Спасаем заголовок ивента от сдавливания */
-    h1.title {
-        font-size: 1.5em; /* Уменьшаем размер шрифта */
-        padding: 0 15px; /* Уничтожаем те самые 200px мертвой зоны! */
-        margin-top: 60px; /* Опускаем заголовок, чтобы он не налез на кнопку */
-        letter-spacing: 1px;
-    }
-
-    /* 2. Усмиряем кнопку "На главную" */
-    .buitton_back {
-        top: 15px;
-        left: 50%; /* На телефоне ставим ее ровно по центру */
-        transform: translateX(-50%); 
-        font-size: 0.9em;
-        padding: 8px 15px;
-    }
-    
-    /* Отменяем сдвиг при нажатии на телефоне, чтобы кнопка не дергалась */
-    .buitton_back:hover {
-        transform: translateX(-50%); 
-    }
-
-    /* 3. Делаем заголовки глав компактнее */
-    .title-1 {
-        font-size: 1.2em;
-        padding: 10px 20px;
-        width: auto;
-        margin: 0 15px 30px 15px;
-        letter-spacing: 2px;
-    }
-
-    /* 4. Центрируем баннер ивента */
-    .head_ev_info > img {
-        margin: 0 15px;
-        width: calc(100% - 30px);
-    }
-
-    /* 5. Убираем лишние поля у текстовой плашки (image_text) */
-    .scene-text {
-        max-width: 90%;
-        padding: 20px;
-        font-size: 0.95em;
-    }
-    
-    /* 6. Адаптируем разделитель со звездочками */
-    .scene-divider {
-        margin: 20px auto;
-    }
-    
-    /* 7. Подгоняем блок локации */
-    .location-banner {
-        margin: 15px;
-        font-size: 0.9em;
-    }
-
-
-/* =========================================
-       РАЗРУШЕНИЕ ФИКСИРОВАННЫХ ШИРИН (Глобально)
-       ========================================= */
-    /* Принудительно заставляем все основные блоки сжаться до ширины экрана */
-    html, body, .mainchapter, .screen-block, .scene-container, .image-overlay-container, table, tbody, tr, td {
-        width: 100% !important;
-        max-width: 100vw !important;
-        box-sizing: border-box !important;
-    }
-
-    /* Прячем любые элементы, которые все равно пытаются вылезти за край */
-    body {
-        overflow-x: hidden; 
-    }
-
-    /* =========================================
-       АДАПТАЦИЯ ДИАЛОГОВ И ЭПИГРАФОВ
-       ========================================= */
-    /* Отменяем гигантский отступ в 145px для черных/белых экранов, 
-       который на телефоне съедает половину экрана */
-    .screen-content {
-        padding-left: 10px !important;
-        padding-right: 100px !important;
-    }
-
-    /* Убеждаемся, что текстовые пузыри диалогов и системных сообщений не сопротивляются */
-    .words.blob, .words.narrate, .text-content, .dialogue-row {
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box;
-    }
-
-    /* Если у портретов фиксированная ширина, они могут выдавливать текст. 
-       Слегка уменьшаем их на телефонах */
-    .port-img {
-        min-width: 60px; 
-        max-width: 60px;
-    }
-    
-    .port-img {
-        width: 60px;
-        height: auto;
-    }
-.name-container {
-  flex-shrink: 0;
-  width: auto;
-  --accent-color: #00ff15;
-}
-
-.dialogue-row {
-  gap: 10px;
-}
-
-}
-
-
-/* =========================================
-   УЛЬТРА-КОМПАКТНЫЕ ЭКРАНЫ (Меньше 400px) - Исправлено
-   ========================================= */
-@media (max-width: 400px) {
-    /* Полностью скрываем изображения портретов по их истинному имени */
-    .port-img {
-        display: none !important;
-    }
-
-    /* Растягиваем текстовый пузырь на всю ширину */
-    .words.blob {
-        width: 100% !important;
-        border-radius: 8px !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-    }
-
-    /* Прижимаем плашку с именем к левому краю блока */
-    .name-box {
-        left: 10px !important;
-    }
-}
-
-/* =========================================
-   МЕНЮ ИВЕНТА: ПЛАШКА СЮЖЕТА + ГЛАВЫ
-   Левая четверть — вступление, правые три — карточки глав.
-   ========================================= */
-.event-menu {
-    max-width: 1280px;
-    margin: 28px auto 48px;
-    padding: 0 20px;
-    display: grid;
-    grid-template-columns: minmax(240px, 1fr) minmax(0, 3fr);
-    gap: 22px;
-    align-items: start;
-    box-sizing: border-box;
-}
-
-.event-menu > .nav {
-    max-width: none;
-    margin: 0;
-    padding: 0;
-}
-
-.event-menu > .nav:only-child {
-    grid-column: 1 / -1;
-}
-
-.story-brief {
-    position: sticky;
-    top: 16px;
-    background: rgba(10, 15, 25, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 12px;
-    padding: 16px 16px 18px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(8px);
-}
-
-.story-brief__title {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-    font-size: 1.05rem;
-    line-height: 1.35;
-    letter-spacing: 0.2px;
-    text-align: center;
-    color: #ffffff;
-    margin: 2px 6px 12px;
-}
-
-.story-brief__frame {
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
-    background: #0c121c;
-    line-height: 0;
-}
-
-.story-brief__frame img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.story-brief__desc {
-    margin: 14px 2px 0;
-    color: #ececec;
-    font-size: 0.95rem;
-    line-height: 1.55;
-    text-align: left;
-    font-style: normal;
-}
-
-.story-brief__part {
-    margin-top: 14px;
-}
-
-.story-brief__part-title {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #8baadb;
-    margin: 0 2px 2px;
-}
-
-.story-brief__part .story-brief__desc {
-    margin-top: 4px;
-}
-
-.story-brief__factions {
-    margin-top: 16px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.story-brief__factions-label {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-    font-size: 1.02rem;
-    color: #ffffff;
-    margin-bottom: 8px;
-}
-
-.story-brief__factions ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.story-brief__factions li {
-    color: #dedede;
-    font-size: 0.92rem;
-    line-height: 1.45;
-    padding: 3px 0 3px 16px;
-    position: relative;
-}
-
-.story-brief__factions li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.62em;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #3a75c4;
-}
-
 @media (max-width: 900px) {
-    .event-menu {
-        grid-template-columns: 1fr;
-        padding: 0 12px;
-        margin: 16px auto 28px;
+    .event-menu { grid-template-columns: minmax(0, 1fr); }
+    .story-brief { position: static; }
+
+    .buitton_back { position: static; }
+    h1.title { padding-inline: 0; }
+}
+
+@media (max-width: 650px) {
+    :root {
+        --portrait-width: 62px;
+        --dialogue-gap: 9px;
+        --dialogue-padding-block: 12px;
+        --dialogue-padding-inline: 12px;
+        --name-overlap: 12px;
     }
 
-    .story-brief {
-        position: static;
+    .head_ev { padding-top: 16px; }
+
+    .name-box .name-title {
+        display: block;
+        margin-inline-start: 0;
     }
+
+    .screen-content { padding-inline: 16px; }
+    .scene-overlay { position: static; padding: 0; }
+    .scene-text { max-width: none; border-radius: 0; box-shadow: none; }
+    .fixed-bottom-nav .nav-btn {
+        min-height: 44px;
+        padding-inline: clamp(8px, 2.5vw, 14px);
+    }
+}
+
+@media (max-width: 400px) {
+    .name-container { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::after,
+    .nav > a,
+    .buitton_back,
+    .fixed-bottom-nav .nav-btn { transition: none; }
+
+    .nav > a:hover { transform: none; }
 }
