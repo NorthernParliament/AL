@@ -1,0 +1,173 @@
+chapter1:
+  rows:
+  - text:
+      - "По зловеще безмолвному миру пробежала едва заметная рябь."
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "А вот и я!"
+  - char: "bon_omm_richard2"
+    side: "right"
+    text:
+      - "Значит, вот он — полигон, где когда-то сражался Профессор~"
+      - "Хм. Ни единой живой души не осталось. Должно быть, бой был по-настоящему жестоким."
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "Это дело рук сил Антиоха? Вот бы зрелище было... Жаль, что я этого не видела."
+  - char: "bon_omm_richard2"
+    side: "right"
+    text:
+      - "Ох, какая досада... Антиох бросил это место, даже не прибравшись за собой."
+      - "Если копнуть достаточно глубоко, даже самая холодная могила может поведать уйму историй."
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "Какая жалость... Но кто бы мог подумать, что база данных Системы Обсервер утечёт?"
+  - char: "bon_omm_richard2"
+    side: "right"
+    text:
+      - "Ха-ха-ха! Кое-что нашла!"
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "Хе-хе... И я тоже. На счёт «три»?"
+  - char: "bon_omm_richard2"
+    side: "right"
+    text:
+      - "Три, два, один..."
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "Поехали!"
+
+chapter2:
+  rows:
+  - text:
+      - "<img src='../../img/bg/r/18.png' class='inline-img' alt=''>"
+  - text:
+      - "Промчался чёрный вихрь, собирая и сплавляя воедино мельчайшие частицы."
+      - "В мгновение ока море устлали обломки."
+
+chapter3:
+  rows:
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "Бледные..."
+  - char: "bon_omm_richard2"
+    side: "right"
+    text:
+      - "Модифицированные мимикрирующие сущности~"
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "Интересная конструкция. Их создал Антиох или Профессор?"
+  - char: "bon_omm_richard2"
+    side: "right"
+    text:
+      - "Профессор никогда бы не стал создавать нечто подобное."
+      - "Но этими модифицированными мимикрирующими сущностями легко управлять... Они смышлёные, да и коррозия от них не такая сильная."
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "Из них выйдет милая игрушка, которая сделает тестовые полигоны весёлыми И реиграбельными~"
+      - "Хе-хе, мне только что пришла в голову отличная идея!"
+  - char: "bon_omm_richard2"
+    side: "right"
+    text:
+      - "И мне! Снова на счёт «три»?"
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "Три, два, один..."
+  - char: "bon_omm_richard2"
+    side: "right"
+    text:
+      - "Поехали!"
+
+chapter4:
+  rows:
+  - text:
+      - "<img src='../../img/bg/r/19.png' class='inline-img' alt=''>"
+  - text:
+      - "Чёрный вихрь промчался вновь; обломки снова рассыпались на мельчайшие частицы и слились воедино."
+      - "Вскоре на свет появился новый вид мимикрирующих сущностей, созданный на основе серии Устранителей Антиоха."
+
+chapter5:
+  rows:
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "Наша новая игрушка готова!"
+  - char: "bon_omm_richard2"
+    side: "right"
+    text:
+      - "Ой, какая прелесть!"
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "Хе-хе... Благодаря мастер-диску с данными мы теперь знаем об Антиохе всё."
+  - char: "bon_omm_richard2"
+    side: "right"
+    text:
+      - "Так что провернуть такое — проще простого!"
+      - "Глупая Зеро. Представь, какое у неё сейчас лицо! Спорю, она так злится, что аж плачет~"
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "Хе-хе. Как насчёт того, чтобы назвать эту штуку мимикрирующей сущностью класса R?"
+  - char: "bon_omm_richard2"
+    side: "right"
+    text:
+      - "Мимикрирующая сущность класса R!"
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "Раз уж у нас появилась новая игрушка, может, испытаем её где-нибудь?"
+  - char: "bon_omm_richard2"
+    side: "right"
+    text:
+      - "Например, где?"
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "Хм... Давай выберем какой-нибудь остаточный пространственно-временной отпечаток от Сингулярности или что-то вроде того."
+
+chapter6:
+  rows:
+  - text:
+      - "Чёрная буря поглотила и небо, и море. Перед глазами начали проступать картины прошлого."
+  - char: "bon_omm_richard2"
+    side: "right"
+    text:
+      - "Ого! Вот так запросто нашлось больше 400... Антиох и правда отстроил себе огромную игровую площадку, а?"
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "Все они были уничтожены в разное время и разными способами... Хм."
+      - "Некоторые из этих способов выглядят довольно весело."
+  - char: "bon_omm_richard2"
+    side: "right"
+    text:
+      - "Их уничтожили не легионы Антиоха? Думаешь, им досталось особое «внимание» от Профессора?"
+  - char: "bon_omm_richard"
+    side: "left"
+    status: "is-lightgray"
+    text:
+      - "Хм... Хе-хе-хе!"

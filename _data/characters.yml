@@ -1246,11 +1246,6 @@ unicorn(retrofit):
 
 # V
 
-valiant:
-  name: "Вэлиант"
-  img: "/img/port/royal/vali1.png"
-  class: "blob"
-
 valiant_nop:
   name: "Вэлиант"
   img: "/img/port/other/nop.png"
@@ -6331,4 +6326,164 @@ maggiore_baracca:
 bon_omm_richard2???:
   name: "???"
   img: "/img/port/meta/bonh3.png"
+  class: "blob"
+
+max_immelmann:
+  name: "Макс Иммельман"
+  img: "/img/port/iron/maxi1.webp"
+  class: "blob"
+
+evertsen:
+  name: "Эвертсен"
+  img: "/img/port/tulipa/ever1.webp"
+  class: "blob"
+
+kazan:
+  name: "Казань"
+  img: "/img/port/northern/kaza1.webp"
+  class: "blob"
+
+oleg:
+  name: "Олег"
+  img: "/img/port/northern/oleg1.webp"
+  class: "blob"
+
+de_zeven_provincien:
+  name: "Де Зевен Провинсиен"
+  img: "/img/port/tulipa/deze1.webp"
+  class: "blob"
+
+lady_e???:
+  name: "???"
+  img: "/img/port/other/lady1.png"
+  class: "blob"
+
+clemenceau_meta:
+  name: "Клемансо МЕТА"
+  img: "/img/port/meta/clem1.webp"
+  class: "blob"
+
+recording:
+  name: "Запись"
+  img: "/img/port/other/nop.webp"
+  class: "blob"
+
+lion:
+  name: "Лайон"
+  img: "/img/port/royal/lion1.webp"
+  class: "blob"
+
+cleopatra:
+  name: "Клеопатра"
+  img: "/img/port/royal/cleo1.webp"
+  class: "blob"
+
+tiger:
+  name: "Тайгер"
+  img: "/img/port/royal/tige1.webp"
+  class: "blob"
+
+richards_voice_nop:
+  name: "Голос Ричард?"
+  img: "/img/port/other/nop.webp"
+  class: "blob"
+
+richards_voice?:
+  name: "Голос Ричард?"
+  img: "/img/port/meta/bonh1.png"
+  class: "blob"
+
+richards_voice?1:
+  name: "Голос Ричард?"
+  img: "/img/port/meta/bonh3.png"
+  class: "blob"
+
+glorious:
+  name: "Глориес"
+  img: "/img/port/royal/glor1.webp"
+  class: "blob"
+
+cat_inside_dream:
+  name: "Кошка из сна"
+  img: "/img/port/other/nop.webp"
+  class: "blob"
+
+le_fantasque:
+  name: "Ле Фантаск"
+  img: "/img/port/iris/lefa1.webp"
+  class: "blob"
+
+le_fantasque???:
+  name: "???"
+  img: "/img/port/iris/lefa1.webp"
+  class: "blob"
+
+normandie:
+  name: "Нормандия"
+  img: "/img/port/iris/norm1.webp"
+  class: "blob"
+
+chevalier_paul:
+  name: "Шевалье Поль"
+  img: "/img/port/vichya/chev1.webp"
+  class: "blob"
+
+cassard:
+  name: "Кассар"
+  img: "/img/port/vichya/cass1.webp"
+  class: "blob"
+
+superb:
+  name: "Суперб"
+  img: "/img/port/royal/supe1.webp"
+  class: "blob"
+
+griffin:
+  name: "Гриффин"
+  img: "/img/port/royal/grif1.webp"
+  class: "blob"
+
+gallant:
+  name: "Галлант"
+  img: "/img/port/royal/gall1.webp"
+  class: "blob"
+
+normandie???d:
+  name: "???"
+  img: "/img/port/iris/norm1d.webp"
+  class: "blob"
+
+georges_leygues???d:
+  name: "???"
+  img: "/img/port/iris/geor1d.webp"
+  class: "blob"
+
+le_terrible_meta:
+  name: "Ле Террибль МЕТА"
+  img: "/img/port/meta/lete1.webp"
+  class: "blob"
+
+admiral_zenker:
+  name: "Адмирал Ценкер"
+  img: "/img/port/iron/zenk1.webp"
+  class: "blob"
+
+valiant:
+  name: "Вэлиант"
+  img: "/img/port/royal/vali1.webp"
+  class: "blob"
+
+georges_leygues:
+  name: "Жорж Лейг"
+  img: "/img/port/iris/geor1.webp"
+  class: "blob"
+
+trafalgar:
+  name: "Трафальгар"
+  img: "/img/port/royal/traf1.webp"
+  class: "blob"
+
+cherbourg:
+  name: "Шербур"
+  img: "/img/port/iris/cher1.webp"
   class: "blob"
