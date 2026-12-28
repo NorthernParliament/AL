@@ -1364,6 +1364,7 @@ body.fx-dark  { --fx: url("../../img/bg/bgd.png"); }
     background: #3a75c4;
 }
 
+
 @media (max-width: 900px) {
     .event-menu {
         grid-template-columns: 1fr;

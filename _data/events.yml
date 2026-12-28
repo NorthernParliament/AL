@@ -613,6 +613,13 @@
   desc: "Да не зайдёт никогда солнце над империей, и да пребудет она могущественной вовеки..."
   arc: "04 Четвёртая часть"
 
+- title_ru: "Роза на Высокой Башне"
+  title_en: "A Rose on the High Tower"
+  slug: "a_rose_on_the_high_tower"
+  image: "/img/main/a_rose_on_the_high_tower.webp" 
+  desc: "«Внемли мне, Башня Роз: я стану твоей защитницей. Вместе... мы защитим Королевские Острова»."
+  arc: "04 Четвёртая часть"
+
 - title_ru: "Послание, пробившее Небосвод"
   title_en: "A Note Through the Firmament"
   slug: "a_note_through_the_firmament"

@@ -4,6 +4,35 @@ title: "Тебе, мой Герой"
 slug: to_you_my_hero
 menu_cards:
   - img: "menu.webp"
+    from: 1
+    to: 9
+  - img: "menu1.webp"
+    from: 10
+    to: 10
+  - img: "menu.webp"
+    from: 11
+    to: 13
+  - img: "menu2.webp"
+    from: 14
+    to: 15
+  - img: "menu3.webp"
+    from: 16
+    to: 18
+  - img: "menu2.webp"
+    from: 19
+    to: 21
+  - img: "menu4.webp"
+    from: 22
+    to: 23
+  - img: "menu5.webp"
+    from: 24
+    to: 24
+  - img: "menu4.webp"
+    from: 25
+    to: 33
+  - img: "menu6.webp"
+    from: 34
+    to: 36
 chapters:
   - "Акт I"
   - "Свет Святого Ириса"
@@ -20,6 +49,28 @@ chapters:
   - "Брошенная перчатка"
   - "Перегруппировка"
   - "Точка сопряжения"
+  - "Подкрепление для Сопротивления"
+  - "Плывущие рыбы и парящие птицы"
+  - "Предводительница Преисподней"
+  - "Монахиня, пожирающая грехи"
+  - "Нить судьбы"
+  - "Искра, породившая пламя"
+  - "Продвижение по всем фронтам"
+  - "Тактика Антиоха"
+  - "Мимикрирующие сущности класса R"
+  - "К земле обетованной"
+  - "Смысл имени"
+  - "Наша третья встреча"
+  - "Имя отражает сердце"
+  - "Сон во Дворе Фантази"
+  - "Снова в сборе"
+  - "Пепельный цветок"
+  - "Последствия"
+  - "Эпилог"
+  - "Акт II: Ход чёрных"
+  - "Акт II: Ход белых"
+  - "Предзнаменование"
+menu_bg: ../../img/bg/x/bg35-4.webp
 ---
 
 <div class="chapter" id="part1"> <!-- начало главы -->
@@ -329,5 +380,513 @@ chapters:
 <img class="pict1" src="../../img/bg/x/bg35-1.webp" data-bg="../../img/bg/x/bg35-1.webp" alt="">
 {% assign rows = site.data.to_you_my_hero.part15.chapter5.rows %}
 {% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg35-1.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part16"> <!-- начало главы -->
+<p class="title-1">Подкрепление для Сопротивления</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene21 %}
+<img class="pict1" src="../../img/bg/b/bg5-1.webp" data-bg="../../img/bg/b/bg5-1.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part16.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/b/bg5-1.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/y/bg40.webp" data-bg="../../img/bg/y/bg40.webp" alt="">
+{% include loc.html td_class="loc" text="База Сопротивления Железной Крови — Кабинет" %}
+{% assign rows = site.data.to_you_my_hero.part16.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg40.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part17"> <!-- начало главы -->
+<p class="title-1">Плывущие рыбы и парящие птицы</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene22 %}
+<img class="pict1" src="../../img/bg/x/bg35.webp" data-bg="../../img/bg/x/bg35.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part17.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg35.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/x/bg19.webp" data-bg="../../img/bg/x/bg19.webp" alt="">
+{% include loc.html td_class="loc" text="Море у берегов Европы — Флот Ле Фантаск" %}
+{% assign rows = site.data.to_you_my_hero.part17.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19.webp" %}
+{% include break_gold.html %}
+{% assign rows = site.data.to_you_my_hero.part17.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/z/bg8.webp" data-bg="../../img/bg/z/bg8.webp" alt="">
+{% include loc.html td_class="loc" text="Бывшие земли Ириса — Порт Бреста" %}
+{% assign rows = site.data.to_you_my_hero.part17.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg8.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part18"> <!-- начало главы -->
+<p class="title-1">Предводительница Преисподней</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene23 %}
+<img class="pict1" src="../../img/bg/x/bg35.webp" data-bg="../../img/bg/x/bg35.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part18.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg35.webp" %}
+{% include break_gold.html %}
+<img class="pict1" src="../../img/bg/x/bg20.webp" data-bg="../../img/bg/x/bg20.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part18.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg20.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/z/bg8.webp" data-bg="../../img/bg/z/bg8.webp" alt="">
+{% include loc.html td_class="loc" text="Бывшие земли Ириса — Окрестности Кана" %}
+{% assign rows = site.data.to_you_my_hero.part18.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg8.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/x/bg19.webp" data-bg="../../img/bg/x/bg19.webp" alt="">
+{% include loc.html td_class="loc" text="Бывшие земли Ириса — Сена" %}
+{% assign rows = site.data.to_you_my_hero.part18.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/x/bg19-5.webp" data-bg="../../img/bg/x/bg19-5.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part18.chapter5.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19-5.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/x/bg19.webp" data-bg="../../img/bg/x/bg19.webp" alt="">
+{% include loc.html td_class="loc" text="Бывшие земли Ириса — Окрестности Руана" %}
+{% assign rows = site.data.to_you_my_hero.part18.chapter6.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19.webp" %}
+<img class="pict1" src="../../img/bg/q/bg30.webp" data-bg="../../img/bg/x/bg19.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part18.chapter7.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19.webp" %}
+<img class="pict1" src="../../img/bg/q/bg30-1.webp" data-bg="../../img/bg/x/bg19.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part18.chapter8.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19.webp" %}
+<img class="pict1" src="../../img/bg/q/bg30.webp" data-bg="../../img/bg/x/bg19.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part18.chapter9.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/q/bg31.webp" data-bg="../../img/bg/x/bg19.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part18.chapter10.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19.webp" %}
+{% include break_light.html %}
+{% assign rows = site.data.to_you_my_hero.part18.chapter11.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/i/bg6.webp" data-bg="../../img/bg/i/bg6.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part18.chapter12.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/i/bg6.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/x/bg19-5.webp" data-bg="../../img/bg/x/bg19-5.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part18.chapter13.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19-5.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part19"> <!-- начало главы -->
+<p class="title-1">Монахиня, пожирающая грехи</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene24 %}
+<img class="pict1" src="../../img/bg/x/bg20.webp" data-bg="../../img/bg/x/bg20.webp" alt="">
+{% include loc.html td_class="loc" text="Бывшие земли Ириса — Окрестности Нанта" %}
+{% assign rows = site.data.to_you_my_hero.part19.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg20.webp" %}
+{% include break_gold.html %}
+{% assign rows = site.data.to_you_my_hero.part19.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg20.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/z/bg8-1.webp" data-bg="../../img/bg/z/bg8-1.webp" alt="">
+{% include loc.html td_class="loc" text="Бывшие земли Ириса — Окрестности Бордо" %}
+{% assign rows = site.data.to_you_my_hero.part19.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg8-1.webp" %}
+{% include break_dark.html %}
+{% include break_gold.html %}
+{% assign rows = site.data.to_you_my_hero.part19.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg8-1.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part19.chapter5.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg8-1.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part20"> <!-- начало главы -->
+<p class="title-1">Нить судьбы</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene25 %}
+<img class="pict1" src="../../img/bg/x/bg19-1.webp" data-bg="../../img/bg/x/bg19-1.webp" alt="">
+{% include loc.html td_class="loc" text="Бывшие земли Королевского Флота — Окрестности порта LD" %}
+{% assign rows = site.data.to_you_my_hero.part20.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19-1.webp" %}
+{% include blackscreen.html lines=site.data.to_you_my_hero.scenes.scene26 %}
+{% assign rows = site.data.to_you_my_hero.part20.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19-1.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part20.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19-1.webp" %}
+<img class="pict1" src="../../img/bg/q/bg32.webp" data-bg="../../img/bg/x/bg19-1.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part20.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19-1.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part20.chapter5.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19-1.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part21"> <!-- начало главы -->
+<p class="title-1">Искра, породившая пламя</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene27 %}
+<img class="pict1" src="../../img/bg/c/bg4.webp" data-bg="../../img/bg/c/bg4.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part21.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/c/bg4.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/y/bg2.webp" data-bg="../../img/bg/y/bg2.webp" alt="">
+{% include loc.html td_class="loc" text="Гавань Нью-Йорка — Кабинет" %}
+{% assign rows = site.data.to_you_my_hero.part21.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg2.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part21.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg2.webp" %}
+{% include choice_header.html %}
+{% assign rows = site.data.to_you_my_hero.part21.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg2.webp" bg_overlay="blue-choise" %}
+{% assign rows = site.data.to_you_my_hero.part21.chapter5.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg2.webp" bg_overlay="red-choise" %}
+{% assign rows = site.data.to_you_my_hero.part21.chapter6.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg2.webp" %}
+{% include choice_header.html %}
+{% assign rows = site.data.to_you_my_hero.part21.chapter7.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg2.webp" bg_overlay="blue-choise" %}
+{% assign rows = site.data.to_you_my_hero.part21.chapter8.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg2.webp" bg_overlay="red-choise" %}
+{% assign rows = site.data.to_you_my_hero.part21.chapter9.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg2.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part22"> <!-- начало главы -->
+<p class="title-1">Продвижение по всем фронтам</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene28 %}
+<img class="pict1" src="../../img/bg/x/bg19.webp" data-bg="../../img/bg/x/bg19.webp" alt="">
+{% include loc.html td_class="loc" text="Бывшие земли Ириса — Окрестности Руана" %}
+{% assign rows = site.data.to_you_my_hero.part22.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part22.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part22.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part22.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part23"> <!-- начало главы -->
+<p class="title-1">Тактика Антиоха</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene29 %}
+<img class="pict1" src="../../img/bg/x/bg19-5.webp" data-bg="../../img/bg/x/bg19-5.webp" alt="">
+{% include loc.html td_class="loc" text="Бывшие земли Королевского Флота — Море у порта LD" %}
+{% assign rows = site.data.to_you_my_hero.part23.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19-5.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part24"> <!-- начало главы -->
+<p class="title-1">Мимикрирующие сущности класса R</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene30 %}
+<img class="pict1" src="../../img/bg/x/bg19.webp" data-bg="../../img/bg/x/bg19.webp" alt="">
+{% include loc.html td_class="loc" text="Железная Кровь — Устье Эльбы" %}
+{% assign rows = site.data.to_you_my_hero.part24.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/z/bg15.webp" data-bg="../../img/bg/z/bg15.webp" alt="">
+{% include loc.html td_class="loc" text="Герцогство Железной Крови — ???" %}
+{% assign rows = site.data.to_you_my_hero.part24.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part24.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/z/bg15.webp" data-bg="../../img/bg/z/bg15.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part24.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" bg_overlay="dark" %}
+{% include break_purple.html %}
+{% assign rows = site.data.to_you_my_hero.part24.chapter5.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" bg_overlay="dark" %}
+{% include break_blue.html %}
+{% assign rows = site.data.to_you_my_hero.part24.chapter6.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" bg_overlay="dark" %}
+<img class="pict1" src="../../img/bg/x/bg35-3.webp" data-bg="../../img/bg/x/bg35-3.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part24.chapter7.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg35-3.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part25"> <!-- начало главы -->
+<p class="title-1">К земле обетованной</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene31 %}
+<img class="pict1" src="../../img/bg/y/bg42.webp" data-bg="../../img/bg/y/bg42.webp" alt="">
+{% include loc.html td_class="loc" text="Командный корабль — Каюта" %}
+{% assign rows = site.data.to_you_my_hero.part25.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg42.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part25.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg42.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part25.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg42.webp" %}
+{% include blackscreen.html lines=site.data.to_you_my_hero.scenes.scene32 %}
+<img class="pict1" src="../../img/bg/c/bg4.webp" data-bg="../../img/bg/c/bg4.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part25.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/c/bg4.webp" %}
+{% include break_light.html %}
+<div class="image-overlay-container">
+    <img class="base-image pict1" src="../../img/bg/c/bg6.webp" alt="">
+    <img class="overlay-layer pict1" src="../../img/bg/bgm.png" alt="">
+</div>
+{% assign rows = site.data.to_you_my_hero.part25.chapter5.rows %}
+{% include dialog.html rows=rows bg_class="table-bg memory-segment" bg_file="../../img/bg/c/bg6.webp" %}
+{% include break_light.html %}
+<div class="image-overlay-container">
+    <img class="base-image pict1" src="../../img/bg/n/bg1-2.webp" alt="">
+    <img class="overlay-layer pict1" src="../../img/bg/bgm.png" alt="">
+</div>
+{% assign rows = site.data.to_you_my_hero.part25.chapter6.rows %}
+{% include dialog.html rows=rows bg_class="table-bg memory-segment" bg_file="../../img/bg/n/bg1-2.webp" %}
+{% include break_light.html %}
+{% assign rows = site.data.to_you_my_hero.part25.chapter7.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/c/bg4.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part26"> <!-- начало главы -->
+<p class="title-1">Смысл имени</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene33 %}
+<img class="pict1" src="../../img/bg/x/bg19-5.webp" data-bg="../../img/bg/x/bg19-5.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part26.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19-5.webp" %}
+{% include break_dark.html %}
+{% include loc.html td_class="loc" text="Особое Зеркальное море — ???" %}
+{% assign rows = site.data.to_you_my_hero.part26.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19-5.webp" %}
+{% include break_gold.html %}
+<img class="pict1" src="../../img/bg/i/bg6.webp" data-bg="../../img/bg/i/bg6.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part26.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/i/bg6.webp" %}
+{% include break_gold.html %}
+{% assign rows = site.data.to_you_my_hero.part26.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19-5.webp" %}
+{% include break_gold.html %}
+{% assign rows = site.data.to_you_my_hero.part26.chapter5.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/i/bg6.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/z/bg15.webp" data-bg="../../img/bg/z/bg15.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part26.chapter6.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" %}
+{% include break_gold.html %}
+{% assign rows = site.data.to_you_my_hero.part26.chapter7.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/i/bg6.webp" %}
+{% include break_purple.html %}
+{% assign rows = site.data.to_you_my_hero.part26.chapter8.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part26.chapter9.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part27"> <!-- начало главы -->
+<p class="title-1">Наша третья встреча</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene34 %}
+<img class="pict1" src="../../img/bg/bg23-1.webp" data-bg="../../img/bg/bg23-1.webp" alt="">
+{% include loc.html td_class="loc" text="Неизвестное местоположение" %}
+{% assign rows = site.data.to_you_my_hero.part27.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bg23-1.webp" %}
+{% include choice_header.html %}
+{% assign rows = site.data.to_you_my_hero.part27.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bg23-1.webp" bg_overlay="blue-choise" %}
+{% assign rows = site.data.to_you_my_hero.part27.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bg23-1.webp" bg_overlay="red-choise" %}
+{% assign rows = site.data.to_you_my_hero.part27.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bg23-1.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part27.chapter5.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bg23-1.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part27.chapter6.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bg23-1.webp" %}
+{% include blackscreen.html lines=site.data.to_you_my_hero.scenes.scene35 %}
+{% assign rows = site.data.to_you_my_hero.part27.chapter7.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bg23-1.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part28"> <!-- начало главы -->
+<p class="title-1">Имя отражает сердце</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene36 %}
+<img class="pict1" src="../../img/bg/z/bg15.webp" data-bg="../../img/bg/z/bg15.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part28.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part28.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bgb.webp" bg_overlay="dark" %}
+{% include blackscreen.html lines=site.data.to_you_my_hero.scenes.scene37 %}
+{% assign rows = site.data.to_you_my_hero.part28.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bgb.webp" bg_overlay="dark" %}
+{% include blackscreen.html lines=site.data.to_you_my_hero.scenes.scene38 %}
+{% assign rows = site.data.to_you_my_hero.part28.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bgb.webp" bg_overlay="dark" %}
+{% include break_light.html %}
+<img class="pict1" src="../../img/bg/q/bg31.webp" data-bg="../../img/bg/bgb.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part28.chapter5.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" %}
+{% include break_gold.html %}
+{% assign rows = site.data.to_you_my_hero.part28.chapter6.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part28.chapter7.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part28.chapter8.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part29"> <!-- начало главы -->
+<p class="title-1">Сон во Дворе Фантази</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene39 %}
+<img class="pict1" src="../../img/bg/bg23-1.webp" data-bg="../../img/bg/bg23-1.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part29.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bg23-1.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/bg23.webp" data-bg="../../img/bg/bg23.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part29.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bg23.webp" %}
+{% include break_light.html %}
+{% assign rows = site.data.to_you_my_hero.part29.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bgw.webp" bg_overlay="white-full" %}
+{% include break_light.html %}
+<img class="pict1" src="../../img/bg/n/bg9.webp" data-bg="../../img/bg/n/bg9.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part29.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/n/bg9.webp" %}
+{% include break_light.html %}
+<img class="pict1" src="../../img/bg/q/bg33.webp" data-bg="../../img/bg/bgw.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part29.chapter5.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bgw.webp" bg_overlay="white-full" %}
+<img class="pict1" src="../../img/bg/q/bg34.webp" data-bg="../../img/bg/bgw.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part29.chapter6.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bgw.webp" bg_overlay="white-full" %}
+<img class="pict1" src="../../img/bg/q/bg33.webp" data-bg="../../img/bg/bgw.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part29.chapter7.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bgw.webp" bg_overlay="white-full" %}
+<img class="pict1" src="../../img/bg/q/bg34.webp" data-bg="../../img/bg/bgw.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part29.chapter8.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bgw.webp" bg_overlay="white-full" %}
+<img class="pict1" src="../../img/bg/q/bg33.webp" data-bg="../../img/bg/bgw.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part29.chapter9.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bgw.webp" bg_overlay="white-full" %}
+<img class="pict1" src="../../img/bg/q/bg35.webp" data-bg="../../img/bg/bgw.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part29.chapter10.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bgw.webp" bg_overlay="white-full" %}
+<img class="pict1" src="../../img/bg/q/bg36.webp" data-bg="../../img/bg/bgw.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part29.chapter11.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bgw.webp" bg_overlay="white-full" %}
+{% include break_light.html %}
+<img class="pict1" src="../../img/bg/q/bg37.webp" data-bg="../../img/bg/bgw.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part29.chapter12.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bgw.webp" bg_overlay="white-full" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part30"> <!-- начало главы -->
+<p class="title-1">Снова в сборе</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene40 %}
+<img class="pict1" src="../../img/bg/x/bg35-3.webp" data-bg="../../img/bg/x/bg35-3.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part30.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg35-3.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part31"> <!-- начало главы -->
+<p class="title-1">Пепельный цветок</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene41 %}
+<img class="pict1" src="../../img/bg/z/bg15.webp" data-bg="../../img/bg/z/bg15.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part31.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" %}
+{% include break_light.html %}
+{% assign rows = site.data.to_you_my_hero.part31.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" %}
+{% include break_light.html %}
+{% assign rows = site.data.to_you_my_hero.part31.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" %}
+{% include break_light.html %}
+{% assign rows = site.data.to_you_my_hero.part31.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/z/bg15.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part32"> <!-- начало главы -->
+<p class="title-1">Последствия</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene42 %}
+<img class="pict1" src="../../img/bg/x/bg35-4.webp" data-bg="../../img/bg/x/bg35-4.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part32.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg35-4.webp" %}
+{% include break_dark.html %}
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene43 %}
+<img class="pict1" src="../../img/bg/x/bg20.webp" data-bg="../../img/bg/x/bg20.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part32.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg20.webp" %}
+{% include break_light.html %}
+{% assign rows = site.data.to_you_my_hero.part32.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg memory-segment" bg_file="../../img/bg/x/bg20.webp" %}
+{% include break_light.html %}
+{% assign rows = site.data.to_you_my_hero.part32.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg20.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part33"> <!-- начало главы -->
+<p class="title-1">Эпилог</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene44 %}
+<img class="pict1" src="../../img/bg/x/bg20.webp" data-bg="../../img/bg/x/bg20.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part33.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg20.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part33.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg20.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part33.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg20.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/c/bg11.webp" data-bg="../../img/bg/c/bg11.webp" alt="">
+{% include loc.html td_class="loc" text="Командный корабль — Кабинет" %}
+{% assign rows = site.data.to_you_my_hero.part33.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/c/bg11.webp" %}
+{% include blackscreen.html lines=site.data.to_you_my_hero.scenes.scene45 %}
+{% include blackscreen.html lines=site.data.to_you_my_hero.scenes.scene46 %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part34"> <!-- начало главы -->
+<p class="title-1">Акт II: Ход чёрных</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene47 %}
+<img class="pict1" src="../../img/bg/bg5-1.webp" data-bg="../../img/bg/bg5-1.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part34.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bg5-1.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/y/bg29.webp" data-bg="../../img/bg/y/bg29.webp" alt="">
+{% include loc.html td_class="loc" text="Астрариум — Кабинет генерального директора" %}
+{% assign rows = site.data.to_you_my_hero.part34.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg29.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part35"> <!-- начало главы -->
+<p class="title-1">Акт II: Ход белых</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene48 %}
+<img class="pict1" src="../../img/bg/s/bg21.webp" data-bg="../../img/bg/s/bg21.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part35.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/s/bg21.webp" %}
+{% include break_light.html %}
+{% assign rows = site.data.to_you_my_hero.part35.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/s/bg21.webp" %}
+{% include break_light.html %}
+<img class="pict1" src="../../img/bg/s/bg22.webp" data-bg="../../img/bg/s/bg22.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part35.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/s/bg22.webp" %}
+{% include break_light.html %}
+{% assign rows = site.data.to_you_my_hero.part35.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/s/bg22.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part36"> <!-- начало главы -->
+<p class="title-1">Предзнаменование</p>
+{% include location.html lines=site.data.to_you_my_hero.scenes.scene49 %}
+<img class="pict1" src="../../img/bg/y/bg36.webp" data-bg="../../img/bg/y/bg36.webp" alt="">
+{% assign rows = site.data.to_you_my_hero.part36.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg36.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/y/bg30.webp" data-bg="../../img/bg/y/bg30.webp" alt="">
+{% include loc.html td_class="loc" text="Порт LD — Резиденция губернатора Нила" %}
+{% assign rows = site.data.to_you_my_hero.part36.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg30.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part36.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg30.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.to_you_my_hero.part36.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg30.webp" %}
+{% include blackscreen.html lines=site.data.to_you_my_hero.scenes.scene50 %}
 </div> <!-- конец главы -->
 

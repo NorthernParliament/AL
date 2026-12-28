@@ -126,16 +126,6 @@ bristol:
   img: "/img/port/eagle/bris1.png"
   class: "blob"
 
-bristol_tales:
-  name: "Бристоль?"
-  img: "/img/port/eagle/bris2.png"
-  class: "blob"
-
-bristol_tales?:
-  name: "Бристоль"
-  img: "/img/port/eagle/bris2.png"
-  class: "blob"
-
 brooklyn:
   name: "Бруклин"
   img: "/img/port/eagle/broo1.png"
@@ -4043,16 +4033,6 @@ gneisenau_meta_rad:
   img: "/img/port/meta/gnei1rad.png"
   class: "blob"
 
-glorious_meta:
-  name: "Глориес META"
-  img: "/img/port/meta/glor1.png"
-  class: "blob"
-
-grenville_meta:
-  name: "Гренвилл META"
-  img: "/img/port/meta/gren1.png"
-  class: "blob"
-
 helena_meta:
   name: "Хелена МЕТА"
   img: "/img/port/meta/hele1.png"
@@ -4719,11 +4699,6 @@ project_h:
 lovers:
   name: "Арбитр: Влюблённые VI"
   img: "/img/port/siren/love1.png"
-  class: "blob"
-
-chariot:
-  name: "Арбитр: Колесница VII"
-  img: "/img/port/siren/char1.png"
   class: "blob"
 
 fortress:
@@ -6486,4 +6461,99 @@ trafalgar:
 cherbourg:
   name: "Шербур"
   img: "/img/port/iris/cher1.webp"
+  class: "blob"
+
+trinidad:
+  name: "Тринидад"
+  img: "/img/port/royal/trin1.webp"
+  class: "blob"
+
+train_anonse:
+  name: "Голос из динамиков"
+  img: "/img/port/siren/miss1.png"
+  class: "blob"
+
+star???:
+  name: "???"
+  img: "/img/port/other/star1.png"
+  class: "blob"
+
+chariot:
+  name: "Арбитр: Колесница VII"
+  img: "/img/port/siren/char1.webp"
+  class: "blob"
+
+chariot???:
+  name: "???"
+  img: "/img/port/siren/char1.webp"
+  class: "blob"
+
+mikhail_nop:
+  name: "Михаил"
+  img: "/img/port/other/nop.webp"
+  class: "blob"
+
+grenville_meta:
+  name: "Гренвилл META"
+  img: "/img/port/meta/gren1.webp"
+  class: "blob"
+
+glorious_meta:
+  name: "Глориес META"
+  img: "/img/port/meta/glor1.webp"
+  class: "blob"
+
+z13:
+  name: "Z13"
+  img: "/img/port/iron/z131.webp"
+  class: "blob"
+
+foch_meta:
+  name: "Фош МЕТА"
+  img: "/img/port/meta/foch1.webp"
+  class: "blob"
+
+dunkerque_meta:
+  name: "Дюнкерк МЕТА"
+  img: "/img/port/meta/dunk1.webp"
+  class: "blob"
+
+sin_eater666:
+  name: "Пожиратель грехов № 666"
+  img: "/img/port/other/sine1.webp"
+  class: "blob"
+
+kersaint_meta:
+  name: "Керсен МЕТА"
+  img: "/img/port/meta/kers1.webp"
+  class: "blob"
+
+npc1???:
+  name: "???"
+  img: "/img/port/other/npc1.webp"
+  class: "blob"
+
+z46_meta???:
+  name: "???"
+  img: "/img/port/meta/z461.webp"
+  class: "blob"
+
+kansas:
+  name: "Канзас"
+  img: "/img/port/eagle/kans1.webp"
+  class: "blob"
+
+bristol_tales:
+  name: "Бристоль?"
+  img: "/img/port/eagle/bris2.webp"
+  class: "blob"
+
+bristol_tales?:
+  name: "Бристоль"
+  img: "/img/port/eagle/bris2.webp"
+  class: "blob"
+
+voice_in_light:
+  name: "Голос из света"
+  img: "/img/port/other/nop.webp"
   class: "blob"
