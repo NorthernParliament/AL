@@ -4153,11 +4153,6 @@ memphis_meta_rad:
   img: "/img/port/meta/memp1rad.png"
   class: "blob"
 
-nevada_meta:
-  name: "Невада МЕТА"
-  img: "/img/port/meta/neva1.png"
-  class: "blob"
-
 prinston_meta:
   name: "Принстон МЕТА"
   img: "/img/port/meta/prin1.png"
@@ -4634,11 +4629,6 @@ magican:
 magican_rad:
   name: "📡Арбитр: Фокусник I"
   img: "/img/port/siren/magi1rad.png"
-  class: "blob"
-
-empress:
-  name: "Арбитр: Императрица III"
-  img: "/img/port/siren/empr1.png"
   class: "blob"
 
 lady_e:
@@ -6556,4 +6546,14 @@ bristol_tales?:
 voice_in_light:
   name: "Голос из света"
   img: "/img/port/other/nop.webp"
+  class: "blob"
+
+empress:
+  name: "Арбитр: Императрица III"
+  img: "/img/port/siren/empr1.webp"
+  class: "blob"
+
+nevada_meta:
+  name: "Невада МЕТА"
+  img: "/img/port/meta/neva1.webp"
   class: "blob"

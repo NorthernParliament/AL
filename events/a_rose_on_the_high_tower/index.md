@@ -4,6 +4,23 @@ title: "Роза на Высокой Башне"
 slug: a_rose_on_the_high_tower
 menu_cards:
   - img: "menu.webp"
+    from: 1
+    to: 14
+  - img: "menu1.webp"
+    from: 15
+    to: 15
+  - img: "menu.webp"
+    from: 16
+    to: 17
+  - img: "menu1.webp"
+    from: 18
+    to: 18
+  - img: "menu.webp"
+    from: 19
+    to: 31
+  - img: "menu2.webp"
+    from: 32
+    to: 36
 chapters:
   - "Предвестница новой эры"
   - "Мёртвая земля"
@@ -35,6 +52,13 @@ chapters:
   - "Выбор Глориес"
   - "Неотвратимое решение"
   - "Чудо для меня, чудо для тебя"
+  - "Грандиозный финал"
+  - "Цена победы"
+  - "Трансграничный эксперимент"
+  - "Всё готово"
+  - "Изменяя Пепел"
+  - "Невиновная Башня"
+menu_bg: ../../img/bg/u/bg6-2.webp
 ---
 
 <div class="chapter" id="part1"> <!-- начало главы -->
@@ -699,5 +723,82 @@ chapters:
 <img class="pict1" src="../../img/bg/y/bg34.webp" data-bg="../../img/bg/y/bg34.webp" alt="">
 {% assign rows = site.data.a_rose_on_the_high_tower.part30.chapter9.rows %}
 {% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg34.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part31"> <!-- начало главы -->
+<p class="title-1">Грандиозный финал</p>
+<img class="pict1" src="../../img/bg/u/bg6-2.webp" data-bg="../../img/bg/u/bg6-2.webp" alt="">
+{% assign rows = site.data.a_rose_on_the_high_tower.part31.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/u/bg6-2.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.a_rose_on_the_high_tower.part31.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/u/bg6-2.webp" %}
+<img class="pict1" src="../../img/bg/u/bg6-4.webp" data-bg="../../img/bg/u/bg6-4.webp" alt="">
+{% assign rows = site.data.a_rose_on_the_high_tower.part31.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/u/bg6-4.webp" %}
+<img class="pict1" src="../../img/bg/u/bg6-5.webp" data-bg="../../img/bg/u/bg6-5.webp" alt="">
+{% assign rows = site.data.a_rose_on_the_high_tower.part31.chapter4.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/u/bg6-5.webp" %}
+<img class="pict1" src="../../img/bg/y/bg15.webp" data-bg="../../img/bg/y/bg15.webp" alt="">
+{% assign rows = site.data.a_rose_on_the_high_tower.part31.chapter5.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg15.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.a_rose_on_the_high_tower.part31.chapter6.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg15.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.a_rose_on_the_high_tower.part31.chapter7.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg15.webp" %}
+{% include blackscreen.html lines=site.data.a_rose_on_the_high_tower.scenes.scene16 %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part32"> <!-- начало главы -->
+<p class="title-1">Цена победы</p>
+{% include location.html lines=site.data.a_rose_on_the_high_tower.scenes.scene17 %}
+<img class="pict1" src="../../img/bg/y/bg15.webp" data-bg="../../img/bg/y/bg15.webp" alt="">
+{% assign rows = site.data.a_rose_on_the_high_tower.part32.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg15.webp" %}
+{% include break_dark.html %}
+<img class="pict1" src="../../img/bg/bg9.webp" data-bg="../../img/bg/bg9.webp" alt="">
+{% include loc.html td_class="loc" text="Неизвестное место" %}
+{% assign rows = site.data.a_rose_on_the_high_tower.part32.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bg9.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part33"> <!-- начало главы -->
+<p class="title-1">Трансграничный эксперимент</p>
+{% include location.html lines=site.data.a_rose_on_the_high_tower.scenes.scene18 %}
+<img class="pict1" src="../../img/bg/x/bg19-1.webp" data-bg="../../img/bg/x/bg19-1.webp" alt="">
+{% assign rows = site.data.a_rose_on_the_high_tower.part33.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/x/bg19-1.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part34"> <!-- начало главы -->
+<p class="title-1">Всё готово</p>
+{% include location.html lines=site.data.a_rose_on_the_high_tower.scenes.scene19 %}
+<img class="pict1" src="../../img/bg/bg34.webp" data-bg="../../img/bg/bg34.webp" alt="">
+{% assign rows = site.data.a_rose_on_the_high_tower.part34.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/bg34.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part35"> <!-- начало главы -->
+<p class="title-1">Изменяя Пепел</p>
+{% include location.html lines=site.data.a_rose_on_the_high_tower.scenes.scene20 %}
+<img class="pict1" src="../../img/bg/y/bg11.webp" data-bg="../../img/bg/y/bg11.webp" alt="">
+{% assign rows = site.data.a_rose_on_the_high_tower.part35.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/y/bg11.webp" %}
+</div> <!-- конец главы -->
+
+<div class="chapter" id="part36"> <!-- начало главы -->
+<p class="title-1">Невиновная Башня</p>
+{% include location.html lines=site.data.a_rose_on_the_high_tower.scenes.scene21 %}
+<img class="pict1" src="../../img/bg/c/bg4.webp" data-bg="../../img/bg/c/bg4.webp" alt="">
+{% assign rows = site.data.a_rose_on_the_high_tower.part36.chapter1.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/c/bg4.webp" %}
+{% include break_dark.html %}
+{% assign rows = site.data.a_rose_on_the_high_tower.part36.chapter2.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/c/bg4.webp" %}
+{% include break_blue.html %}
+{% assign rows = site.data.a_rose_on_the_high_tower.part36.chapter3.rows %}
+{% include dialog.html rows=rows bg_class="table-bg" bg_file="../../img/bg/c/bg4.webp" %}
 </div> <!-- конец главы -->
 
